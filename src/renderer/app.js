@@ -71,8 +71,11 @@ function render() {
     renderSidebar();
     cleanup = views[S.route.name](view, S, ctx) || null;
   };
-  if (document.startViewTransition && !document.documentElement.classList.contains('reduce-motion')) document.startViewTransition(swap);
-  else swap();
+  // A hidden window (minimised, or still opening) cannot animate, so it swaps straight away.
+  if (document.startViewTransition && document.visibilityState === 'visible' && !document.documentElement.classList.contains('reduce-motion')) {
+    const tr = document.startViewTransition(swap);
+    for (const p of [tr.ready, tr.finished]) p.catch(() => {});
+  } else swap();
 }
 
 function renderSidebar() {

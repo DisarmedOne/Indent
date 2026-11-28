@@ -48,6 +48,7 @@ contextBridge.exposeInMainWorld('indent', {
 
   setSettings: (patch) => call('settings:set', patch),
   resetProgress: () => call('data:reset-progress'),
+  reload: () => call('app:reload'),
   checkUpdate: () => call('update:check'),
   installUpdate: () => call('update:install'),
   onUpdate: (cb) => {

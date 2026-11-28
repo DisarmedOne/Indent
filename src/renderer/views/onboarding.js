@@ -86,7 +86,7 @@ export default function onboarding(root, S, ctx) {
     const reduce = document.documentElement.classList.contains('reduce-motion');
     let alive = true;
     const paint = (tag, code, out) => {
-      screen.replaceChildren(h('span.tag', {}, tag), code, out ? null : h('span.caret'), out ? h('span.out', {}, `\n> ${out}`) : null);
+      screen.replaceChildren(...[h('span.tag', {}, tag), code, out ? null : h('span.caret'), out ? h('span.out', {}, `\n> ${out}`) : null].filter(Boolean));
     };
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     (async () => {

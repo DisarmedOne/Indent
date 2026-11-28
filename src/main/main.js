@@ -563,6 +563,8 @@ function registerIpc() {
     return true;
   });
 
+  // The window cannot reload itself: will-navigate blocks it, on purpose.
+  handle('app:reload', () => win?.webContents.reload());
   handle('update:check', () => updater.check());
   handle('update:pending', () => updater.pending());
   handle('update:install', () => updater.install());

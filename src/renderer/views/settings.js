@@ -91,7 +91,7 @@ export default function settings(root, S, ctx) {
             onclick: async () => {
               if (!(await ask(t('Erase all your progress?'), t('All progress, XP and drafts in Indent are erased. This cannot be undone.'), { ok: t('Erase progress'), danger: true }))) return;
               await api(window.indent.resetProgress());
-              location.reload();
+              window.indent.reload();
             },
           }, t('Erase progress'))),
           row(t('Help and feedback'), t('Questions, bugs or ideas: we read everything.'), h('div.row', {}, h('button.btn.sm.secondary', { onclick: () => window.indent.openSupport() }, t('Contact us')), h('button.btn.sm.ghost', { onclick: () => window.indent.openWebsite() }, t('Website')))),
