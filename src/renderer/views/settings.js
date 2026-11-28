@@ -1,5 +1,5 @@
 // Settings: look and sound, the editor, the daily goal, the account, updates and your data.
-import { h, api, toast } from '../ui.js';
+import { h, api, toast, ask } from '../ui.js';
 import { t } from '../i18n.js';
 
 export default function settings(root, S, ctx) {
@@ -62,7 +62,7 @@ export default function settings(root, S, ctx) {
           S.account
             ? row(t('Delete account'), t('Deletes your Steelfable account, also for Margin. Your progress on this computer stays.'), h('button.btn.sm.secondary', {
                 onclick: async () => {
-                  if (!confirm(t('Delete your Steelfable account for good? This cannot be undone.'))) return;
+                  if (!(await ask(t('Delete your account?'), t('Your Steelfable account is deleted for good, also for Margin. This cannot be undone.'), { ok: t('Delete account'), danger: true }))) return;
                   try {
                     await api(window.indent.deleteAccount());
                     S.account = null;
@@ -89,7 +89,7 @@ export default function settings(root, S, ctx) {
           row(t('Your data'), t('Progress, drafts and playground files are stored on this computer only.'), h('button.btn.sm.secondary', { onclick: () => window.indent.openData() }, t('Open folder'))),
           row(t('Start over'), t('Erases all progress, XP and drafts on this computer, and shows onboarding again.'), h('button.btn.sm.secondary', {
             onclick: async () => {
-              if (!confirm(t('Erase all your progress in Indent? This cannot be undone.'))) return;
+              if (!(await ask(t('Erase all your progress?'), t('All progress, XP and drafts in Indent are erased. This cannot be undone.'), { ok: t('Erase progress'), danger: true }))) return;
               await api(window.indent.resetProgress());
               location.reload();
             },

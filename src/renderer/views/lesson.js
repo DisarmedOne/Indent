@@ -1,6 +1,6 @@
 // The lesson player. One step at a time: read, predict the output, write or fix code, put lines in order, or
 // fill in gaps. Code is checked against the lesson's tests on this computer, and every answer is explained.
-import { h, iconEl, api, toast, sound, prose, inline, later, shuffle } from '../ui.js';
+import { h, iconEl, api, toast, sound, prose, inline, later, shuffle, ask } from '../ui.js';
 import { t, tn } from '../i18n.js';
 import { codePane } from '../codepane.js';
 import { highlight } from '../vendor/editor.js';
@@ -49,7 +49,7 @@ export default function lesson(root, S, ctx) {
     return h(
       'header.lesson-top',
       {},
-      h('button.btn.ghost.sm', { onclick: leave, title: t('Leave the lesson. Your place is saved.') }, iconEl('cross')),
+      h('button.btn.ghost.sm', { onclick: leave, title: t('Leave the lesson. Your place is saved.') }, iconEl('back')),
       h('div.title', {}, h('span.dot'), h('b', {}, L.title), h('span.small', {}, t('Lesson {n} of {of}', { n: L.number, of: L.of })), segs),
       xpChip,
     );
@@ -157,8 +157,8 @@ export default function lesson(root, S, ctx) {
       tools: [
         h('button.btn.ghost.sm', {
           title: t('Start this exercise again'),
-          onclick: () => {
-            if (pane.value !== step.starter && !confirm(t('Start again? Your code for this exercise will be replaced.'))) return;
+          onclick: async () => {
+            if (pane.value !== step.starter && !(await ask(t('Start again?'), t('Your code for this exercise will be replaced.'), { ok: t('Start again'), danger: true }))) return;
             pane.value = step.starter;
             save.flush(step.starter);
           },
@@ -181,8 +181,8 @@ export default function lesson(root, S, ctx) {
       allowSolution();
     }
 
-    function solution() {
-      if (!confirm(t('Show the solution? You still get a little XP, and you can study it and run it.'))) return;
+    async function solution() {
+      if (!(await ask(t('Show the solution?'), t('You still get a little XP, and you can study it and run it.'), { ok: t('Show solution') }))) return;
       st.solution = true;
       pane.value = step.solution;
       save.flush(step.solution);

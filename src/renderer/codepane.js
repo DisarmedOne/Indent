@@ -6,7 +6,7 @@ import { createEditor } from './vendor/editor.js';
 // ---------- web preview ----------
 // One sandboxed frame per pane. Pages are sent in by message, and checks come back the same way.
 function webPreview() {
-  const frame = h('iframe.preview', { sandbox: 'allow-scripts', src: 'preview.html', title: t('Preview of your page') });
+  const frame = h('iframe.preview', { sandbox: 'allow-scripts', src: 'preview.html', 'aria-label': t('Preview of your page') });
   let ready = false;
   let queued = null;
   let seq = 0;

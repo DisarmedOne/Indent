@@ -1,4 +1,4 @@
-import { h, iconEl, api, toast, setSound, sound } from './ui.js';
+import { h, iconEl, api, toast, setSound, sound, tooltips } from './ui.js';
 import { t, tn, setLang } from './i18n.js';
 import onboarding from './views/onboarding.js';
 import home from './views/home.js';
@@ -141,6 +141,8 @@ function showUpdate({ version, current }) {
   document.body.append(dialog);
   dialog.showModal();
 }
+
+tooltips();
 
 async function boot() {
   const data = await api(window.indent.boot());

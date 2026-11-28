@@ -1,5 +1,5 @@
 // The playground: write anything in any of the five languages, with several files per language, saved as you type.
-import { h, iconEl, api, toast, later } from '../ui.js';
+import { h, iconEl, api, toast, later, ask } from '../ui.js';
 import { t } from '../i18n.js';
 import { codePane } from '../codepane.js';
 
@@ -51,8 +51,8 @@ export default function playground(root, S, ctx) {
         drawFile();
       } }, iconEl('plus')),
       data.files.length > 1
-        ? h('button.btn.ghost.sm', { title: t('Delete this file'), onclick: () => {
-            if (!confirm(t('Delete {name}? This cannot be undone.', { name: f.name }))) return;
+        ? h('button.btn.ghost.sm', { title: t('Delete this file'), onclick: async () => {
+            if (!(await ask(t('Delete {name}?', { name: f.name }), t('This cannot be undone.'), { ok: t('Delete'), danger: true }))) return;
             data.files.splice(data.current, 1);
             data.current = Math.max(0, data.current - 1);
             save();

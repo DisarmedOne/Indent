@@ -100,6 +100,70 @@ export function ago(ts) {
   return new Date(ts).toLocaleDateString(getLang(), { day: 'numeric', month: 'short' });
 }
 
+// The app's own version of confirm(). Resolves true only when the main button is chosen; Esc means no.
+export function ask(title, text, { ok = t('OK'), cancel = t('Cancel'), danger = false } = {}) {
+  return new Promise((resolve) => {
+    const dialog = h(
+      'dialog.ask',
+      {
+        'aria-labelledby': 'ask-title',
+        onkeydown: (e) => e.stopPropagation(),
+        onclose: () => {
+          dialog.remove();
+          resolve(dialog.returnValue === 'yes');
+        },
+      },
+      h('h2.h2', { id: 'ask-title' }, title),
+      h('p.body', {}, text),
+      h(
+        'div.row',
+        {},
+        h('button.btn', { type: 'button', autofocus: !danger, onclick: () => dialog.close('yes') }, ok),
+        h('button.btn.ghost', { type: 'button', autofocus: danger, onclick: () => dialog.close('no') }, cancel),
+      ),
+    );
+    document.body.append(dialog);
+    dialog.showModal();
+  });
+}
+
+// Shows every title="..." as the app's own tooltip instead of the Windows one.
+export function tooltips() {
+  const tip = h('div.tip', { role: 'tooltip' });
+  tip.hidden = true;
+  let target = null;
+  let timer;
+  const hide = () => {
+    clearTimeout(timer);
+    tip.hidden = true;
+  };
+  document.addEventListener('mouseover', (e) => {
+    const el = e.target.closest?.('[title], [data-tip]') ?? null;
+    if (el?.hasAttribute('title')) {
+      const text = el.getAttribute('title');
+      el.removeAttribute('title');
+      el.dataset.tip = text;
+      if (text && !el.textContent.trim() && !el.hasAttribute('aria-label')) el.setAttribute('aria-label', text);
+    }
+    if (el === target) return;
+    hide();
+    target = el;
+    if (!el?.dataset.tip) return;
+    timer = setTimeout(() => {
+      if (!el.isConnected) return;
+      tip.textContent = el.dataset.tip;
+      tip.hidden = false;
+      document.body.append(tip);
+      const r = el.getBoundingClientRect();
+      const below = r.bottom + 8;
+      tip.style.left = Math.min(Math.max(8, r.left + r.width / 2 - tip.offsetWidth / 2), innerWidth - tip.offsetWidth - 8) + 'px';
+      tip.style.top = (below + tip.offsetHeight > innerHeight - 8 ? r.top - tip.offsetHeight - 8 : below) + 'px';
+    }, 450);
+  });
+  for (const type of ['mousedown', 'keydown', 'wheel']) document.addEventListener(type, hide, true);
+  document.documentElement.addEventListener('mouseleave', hide);
+}
+
 let toastTimer;
 export function toast(message) {
   const el = document.getElementById('toast');
