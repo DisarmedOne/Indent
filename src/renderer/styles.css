@@ -5,7 +5,7 @@
   --rule: #cbd6ce; --rule-strong: #aabab0;
   --accent: #2e6a55; --accent-ink: #ffffff; --accent-soft: #d9e9e1;
   --good: #2c7047; --good-soft: #dcecdf; --bad: #a8362a; --bad-soft: #f4e1db; --warn: #8a5a00; --warn-soft: #f5ead2;
-  --code-bg: #f8faf8; --code-line: #eef3ef; --code-select: #cfe3d8;
+  --code-bg: #f8faf8; --code-line: rgba(40, 100, 64, .06); --code-match: rgba(60, 140, 96, .14); --code-select: #cfe3d8;
   --code-keyword: #7a3e9d; --code-string: #2c7047; --code-number: #a5551a; --code-comment: #7d877f;
   --code-function: #2a5f9e; --code-type: #8a5a00; --code-property: #2e6a55;
   --py: #3a6ea5; --js: #b08800; --web: #c2532f; --cs: #6a3fa0; --cpp: #2f6f8f;
@@ -23,7 +23,7 @@
     --rule: #29342e; --rule-strong: #3f4e46;
     --accent: #7fc0a4; --accent-ink: #0d100f; --accent-soft: #1b3028;
     --good: #82c29c; --good-soft: #1c2a21; --bad: #e88873; --bad-soft: #35201b; --warn: #e3c178; --warn-soft: #2e2716;
-    --code-bg: #0f1311; --code-line: #161d19; --code-select: #24403a;
+    --code-bg: #0f1311; --code-line: rgba(160, 220, 190, .05); --code-match: rgba(110, 190, 150, .16); --code-select: #24403a;
     --code-keyword: #c59ae0; --code-string: #9fd39b; --code-number: #e0a36e; --code-comment: #6f7c74;
     --code-function: #8cb7ea; --code-type: #e3c178; --code-property: #7fc0a4;
     --py: #7fa8d8; --js: #e3c25a; --web: #e8876a; --cs: #b49ae0; --cpp: #7fb9d3;
@@ -36,7 +36,7 @@
   --rule: #29342e; --rule-strong: #3f4e46;
   --accent: #7fc0a4; --accent-ink: #0d100f; --accent-soft: #1b3028;
   --good: #82c29c; --good-soft: #1c2a21; --bad: #e88873; --bad-soft: #35201b; --warn: #e3c178; --warn-soft: #2e2716;
-  --code-bg: #0f1311; --code-line: #161d19; --code-select: #24403a;
+  --code-bg: #0f1311; --code-line: rgba(160, 220, 190, .05); --code-match: rgba(110, 190, 150, .16); --code-select: #24403a;
   --code-keyword: #c59ae0; --code-string: #9fd39b; --code-number: #e0a36e; --code-comment: #6f7c74;
   --code-function: #8cb7ea; --code-type: #e3c178; --code-property: #7fc0a4;
   --py: #7fa8d8; --js: #e3c25a; --web: #e8876a; --cs: #b49ae0; --cpp: #7fb9d3;
@@ -405,3 +405,5 @@ dialog::backdrop { background: rgb(0 0 0 / 0.4); }
   .grid3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .splash { grid-template-columns: minmax(0, 1fr); }
 }
+
+.cm-lineNumbers .cm-gutterElement { cursor: pointer; user-select: none; }

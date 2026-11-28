@@ -1,11 +1,11 @@
 // The code editor, built into src/renderer/vendor/editor.js by `npm run editor` (esbuild). Colours come from the
 // app's CSS variables, so it follows the light and dark themes.
-import { EditorView, keymap, lineNumbers, highlightActiveLine, highlightActiveLineGutter, drawSelection, placeholder as ph, Decoration } from '@codemirror/view';
-import { EditorState, Compartment, StateEffect, StateField } from '@codemirror/state';
-import { defaultKeymap, history, historyKeymap, indentWithTab } from '@codemirror/commands';
-import { indentUnit, bracketMatching, indentOnInput, syntaxHighlighting, HighlightStyle, StreamLanguage } from '@codemirror/language';
-import { closeBrackets, closeBracketsKeymap, autocompletion, completeFromList } from '@codemirror/autocomplete';
-import { searchKeymap } from '@codemirror/search';
+import { EditorView, keymap, lineNumbers, highlightActiveLine, highlightActiveLineGutter, drawSelection, dropCursor, rectangularSelection, crosshairCursor, placeholder as ph, Decoration } from '@codemirror/view';
+import { EditorState, EditorSelection, Compartment, StateEffect, StateField } from '@codemirror/state';
+import { defaultKeymap, history, historyKeymap, indentMore, indentLess } from '@codemirror/commands';
+import { indentUnit, bracketMatching, indentOnInput, syntaxTree, syntaxHighlighting, HighlightStyle, StreamLanguage } from '@codemirror/language';
+import { closeBrackets, closeBracketsKeymap, autocompletion, acceptCompletion } from '@codemirror/autocomplete';
+import { searchKeymap, highlightSelectionMatches } from '@codemirror/search';
 import { tags as t } from '@lezer/highlight';
 import { python } from '@codemirror/lang-python';
 import { javascript } from '@codemirror/lang-javascript';
@@ -33,7 +33,9 @@ const theme = EditorView.theme({
   '.cm-gutters': { backgroundColor: 'var(--code-bg)', color: 'var(--ink-3)', border: 'none', borderRight: '1px solid var(--rule)' },
   '.cm-activeLine': { backgroundColor: 'var(--code-line)' },
   '.cm-activeLineGutter': { backgroundColor: 'var(--code-line)', color: 'var(--ink)' },
-  '&.cm-focused .cm-selectionBackground, .cm-selectionBackground, ::selection': { backgroundColor: 'var(--code-select) !important' },
+  // Only CodeMirror's own selection layer: colouring ::selection too paints a second, ragged highlight on top.
+  '.cm-selectionBackground, &.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground': { backgroundColor: 'var(--code-select)' },
+  '.cm-selectionMatch': { backgroundColor: 'var(--code-match)' },
   '&.cm-focused': { outline: 'none' },
   '.cm-matchingBracket': { backgroundColor: 'var(--code-select)', outline: '1px solid var(--rule-strong)' },
   '.cm-placeholder': { color: 'var(--ink-3)' },
@@ -52,20 +54,33 @@ const WORDS = {
   css: 'color background-color font-size font-family font-weight margin padding border border-radius display flex grid gap justify-content align-items width height text-align line-height'.split(' '),
 };
 
-function wordsIn(doc) {
-  return [...new Set(doc.match(/[A-Za-z_][\w]{2,}/g) ?? [])];
+// Words already in the file, leaving out the one being typed.
+function wordsIn(doc, from, to) {
+  return doc.slice(0, from).concat(' ', doc.slice(to)).match(/[A-Za-z_]\w{2,}/g) ?? [];
 }
 
 function completion(lang) {
   const fixed = WORDS[lang] ?? [];
   return autocompletion({
     activateOnTyping: true,
+    interactionDelay: 0, // Tab accepts as soon as the list is visible
     override: [
       (ctx) => {
-        const word = ctx.matchBefore(/[\w.:]+/);
-        if (!word || (word.from === word.to && !ctx.explicit)) return null;
-        const options = [...new Set([...fixed, ...wordsIn(ctx.state.doc.toString())])].map((label) => ({ label, type: fixed.includes(label) ? 'keyword' : 'variable' }));
-        return completeFromList(options)(ctx);
+        let word = ctx.matchBefore(/[A-Za-z_]\w*(?:(?:\.|::)\w*)*/);
+        if (!word && !ctx.explicit) return null;
+        if (!ctx.explicit && /Comment|String/.test(syntaxTree(ctx.state).resolveInner(ctx.pos, -1).name)) return null;
+        let { from, text } = word ?? { from: ctx.pos, text: '' };
+        // "items.app" matches no dotted word in the list, so complete just "app".
+        if (!fixed.some((w) => w.startsWith(text))) {
+          const tail = text.match(/\w*$/)[0];
+          from += text.length - tail.length;
+          text = tail;
+        }
+        if (!text && !ctx.explicit) return null;
+        const words = new Set([...fixed, ...wordsIn(ctx.state.doc.toString(), from, ctx.pos)]);
+        // A finished word closes the list, so Enter makes a new line instead of re-inserting it.
+        if (!ctx.explicit && words.has(text)) return null;
+        return { from, options: [...words].map((label) => ({ label, type: fixed.includes(label) ? 'keyword' : 'variable' })) };
       },
     ],
   });
@@ -80,6 +95,46 @@ const LANGS = {
   csharp: () => StreamLanguage.define(csharp),
 };
 const INDENT = { python: '    ', csharp: '    ', cpp: '    ', javascript: '  ', html: '  ', css: '  ' };
+
+// Tab as in VS Code: with no selection it types spaces up to the next stop, with a selection it indents the lines.
+function tab(view) {
+  const { state } = view;
+  if (state.readOnly) return false;
+  if (state.selection.ranges.some((r) => !r.empty)) return indentMore(view);
+  const unit = state.facet(indentUnit).length;
+  view.dispatch(
+    state.changeByRange((r) => {
+      const column = r.head - state.doc.lineAt(r.head).from;
+      const spaces = ' '.repeat(unit - (column % unit));
+      return { changes: { from: r.head, insert: spaces }, range: EditorSelection.cursor(r.head + spaces.length) };
+    }),
+    { scrollIntoView: true, userEvent: 'input' },
+  );
+  return true;
+}
+
+// Click or drag on the line numbers to select whole lines.
+function selectLines(view, block, event) {
+  if (event.button !== 0) return false;
+  const anchor = view.state.doc.lineAt(block.from);
+  const select = (y) => {
+    const line = view.state.doc.lineAt(view.lineBlockAtHeight(y - view.documentTop).from);
+    const down = line.from >= anchor.from;
+    const end = (l) => Math.min(l.to + 1, view.state.doc.length);
+    view.dispatch({ selection: down ? { anchor: anchor.from, head: end(line) } : { anchor: end(anchor), head: line.from } });
+  };
+  const move = (e) => (e.buttons & 1 ? select(e.clientY) : stop());
+  const stop = () => {
+    window.removeEventListener('mousemove', move);
+    window.removeEventListener('mouseup', stop);
+  };
+  window.addEventListener('mousemove', move);
+  window.addEventListener('mouseup', stop);
+  select(event.clientY);
+  view.focus();
+  event.preventDefault();
+  return true;
+}
 
 // A marked line, for errors.
 const markLine = StateEffect.define();
@@ -103,6 +158,12 @@ export function createEditor(parent, { lang = 'python', doc = '', onChange, onRu
   const extensions = [
     history(),
     drawSelection(),
+    dropCursor(),
+    EditorState.allowMultipleSelections.of(true), // Alt+click and Ctrl+D
+    EditorView.clickAddsSelectionRange.of((e) => e.altKey && !e.shiftKey),
+    rectangularSelection({ eventFilter: (e) => e.altKey && e.shiftKey && e.button === 0 }),
+    crosshairCursor({ key: 'Shift' }),
+    highlightSelectionMatches(),
     indentOnInput(),
     bracketMatching(),
     closeBrackets(),
@@ -118,17 +179,18 @@ export function createEditor(parent, { lang = 'python', doc = '', onChange, onRu
     keymap.of([
       { key: 'Mod-Enter', run: () => (onRun?.(), true) },
       { key: 'F5', run: () => (onRun?.(), true) },
+      { key: 'Tab', run: acceptCompletion },
+      { key: 'Tab', run: tab, shift: indentLess },
       ...closeBracketsKeymap,
       ...defaultKeymap,
       ...searchKeymap,
       ...historyKeymap,
-      indentWithTab,
     ]),
     EditorView.updateListener.of((u) => {
       if (u.docChanged) onChange?.(u.state.doc.toString());
     }),
   ];
-  if (gutter) extensions.push(lineNumbers(), highlightActiveLineGutter());
+  if (gutter) extensions.push(lineNumbers({ domEventHandlers: { mousedown: selectLines } }), highlightActiveLineGutter());
   if (placeholder) extensions.push(ph(placeholder));
   if (readOnly) extensions.push(EditorState.readOnly.of(true), EditorView.editable.of(false));
   const view = new EditorView({ parent, state: EditorState.create({ doc, extensions }) });
