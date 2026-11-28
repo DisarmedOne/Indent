@@ -1,0 +1,83 @@
+{
+  "name": "indent",
+  "productName": "Indent",
+  "version": "1.0.0",
+  "description": "Learn to code by writing it.",
+  "main": "src/main/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test src/main/ src/courses/",
+    "icon": "electron build/make-icon.js",
+    "editor": "node build/make-editor.js",
+    "toolchain": "node build/get-toolchain.js",
+    "dist": "electron-builder --win dir --publish never && powershell -NoProfile -ExecutionPolicy Bypass -File build/make-installer.ps1",
+    "preview": "node build/make-preview.js",
+    "verify-web": "electron build/verify-web.js"
+  },
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/ibm-plex-sans": "^5.3.0",
+    "@fontsource/source-serif-4": "^5.3.1",
+    "electron-updater": "^6.8.11",
+    "pyodide": "^314.0.8"
+  },
+  "devDependencies": {
+    "@codemirror/autocomplete": "*",
+    "@codemirror/commands": "*",
+    "@codemirror/lang-cpp": "*",
+    "@codemirror/lang-css": "*",
+    "@codemirror/lang-html": "*",
+    "@codemirror/lang-javascript": "*",
+    "@codemirror/lang-python": "*",
+    "@codemirror/language": "*",
+    "@codemirror/legacy-modes": "*",
+    "@codemirror/search": "*",
+    "@codemirror/state": "*",
+    "@codemirror/view": "*",
+    "@lezer/highlight": "*",
+    "7zip-bin": "*",
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0",
+    "esbuild": "*"
+  },
+  "build": {
+    "appId": "app.indent.code",
+    "productName": "Indent",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "!src/**/*.test.js",
+      "build/icon.png",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "node_modules/pyodide/**"
+    ],
+    "extraResources": [
+      {
+        "from": "toolchain/gcc",
+        "to": "gcc"
+      }
+    ],
+    "win": {
+      "target": "dir",
+      "icon": "build/icon.png"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "DisarmedOne",
+      "repo": "Indent",
+      "releaseType": "release"
+    }
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "electron@45.5.0": true
+  }
+}

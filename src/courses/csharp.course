@@ -1,0 +1,1186 @@
+course csharp | C# | main.cs
+about: Microsoft's language for Windows apps, games made with Unity, and large business software. Strict types catch mistakes early.
+
+=== placement
+>>> predict
+```code
+using System;
+class Program {
+    static void Main() {
+        int a = 7;
+        int b = 2;
+        Console.WriteLine(a / b);
+    }
+}
+```
+* 3
+- 3.5
+- 4
+? Dividing two ints gives an int: the part after the point is dropped.
+unit: basics
+
+>>> predict
+```code
+using System;
+class Program {
+    static void Main() {
+        int total = 0;
+        for (int i = 1; i <= 4; i++) {
+            total += i;
+        }
+        Console.WriteLine(total);
+    }
+}
+```
+- 4
+* 10
+- 15
+? 1 + 2 + 3 + 4 is 10.
+unit: loops
+
+>>> predict
+```code
+using System;
+class Program {
+    static int Twice(int n) {
+        return n * 2;
+    }
+    static void Main() {
+        Console.WriteLine(Twice(Twice(5)));
+    }
+}
+```
+- 10
+* 20
+- 25
+? Twice(5) is 10, and Twice(10) is 20.
+unit: methods
+
+>>> predict
+```code
+using System;
+using System.Collections.Generic;
+class Program {
+    static void Main() {
+        var ages = new Dictionary<string, int>();
+        ages["Ann"] = 30;
+        ages["Ann"] += 1;
+        Console.WriteLine(ages["Ann"] + " " + ages.Count);
+    }
+}
+```
+* 31 1
+- 30 1
+- 31 2
+? There is one key, Ann, and its value went up by one.
+unit: objects
+
+=== unit basics | First steps
+Every C# program, output, variables, types and decisions.
+
+--- lesson cs-hello | Hello, C# | 5 | print strings
+
+>>> read | The shape of a C# program
+C# programs live inside a **class**, and start running in a method called `Main`:
+
+```csharp
+using System;
+
+class Program {
+    static void Main() {
+        Console.WriteLine("Hello, world!");
+    }
+}
+```
+
+For now, only the line inside `Main` matters. `Console.WriteLine` prints a line. `Console.Write` prints without starting a new line. Statements end with a semicolon `;`, and text goes in double quotes.
+
+`using System;` lets you write `Console` instead of `System.Console`.
+
+>>> predict
+```code
+using System;
+class Program {
+    static void Main() {
+        Console.Write("Hello");
+        Console.Write(", ");
+        Console.WriteLine("C#");
+    }
+}
+```
+* Hello, C#
+- Hello\n, \nC#
+- Hello,C#
+? Console.Write does not start a new line, so the three pieces end up together.
+
+>>> code | Say hello
+Make the program print exactly `Hello, world!`
+```starter
+using System;
+
+class Program {
+    static void Main() {
+
+    }
+}
+```
+```solution
+using System;
+
+class Program {
+    static void Main() {
+        Console.WriteLine("Hello, world!");
+    }
+}
+```
+```test
+out:
+Hello, world!
+```
+hint: Inside Main, write Console.WriteLine("..."); with the text in double quotes.
+hint: Don't forget the semicolon at the end.
+
+>>> fix | Missing pieces
+This program does not compile. Read the error, then fix it so it prints `Ready`.
+```starter
+using System;
+
+class Program {
+    static void Main() {
+        Console.WriteLine("Ready")
+    }
+}
+```
+```solution
+using System;
+
+class Program {
+    static void Main() {
+        Console.WriteLine("Ready");
+    }
+}
+```
+```test
+out:
+Ready
+```
+hint: The compiler says "; expected". Every statement ends with a semicolon.
+
+card: Where does a C# program start running? :: In the method static void Main().
+card: What is the difference between Console.Write and Console.WriteLine? :: WriteLine ends the line; Write does not.
+
+--- lesson cs-vars | Variables and types | 6 | variables types strings
+
+>>> read | Every variable has a type
+In C#, you say what kind of value a variable holds:
+
+```csharp
+int age = 12;            // whole numbers
+double price = 2.5;      // numbers with a decimal point
+string name = "Sam";     // text
+bool ready = true;       // true or false
+char grade = 'A';        // one character, single quotes
+```
+
+The type is checked before the program runs. `int age = "twelve";` does not compile. `var` lets C# work out the type: `var count = 3;` is still an int.
+
+Join text and values with `+`, or use `string.Format`, which puts values where `{0}`, `{1}` are:
+
+```csharp
+Console.WriteLine(name + " is " + age);
+Console.WriteLine(string.Format("{0} costs {1}", name, price));
+```
+
+>>> predict
+```code
+using System;
+class Program {
+    static void Main() {
+        int a = 5;
+        double b = a / 2;
+        double c = a / 2.0;
+        Console.WriteLine(b + " " + c);
+    }
+}
+```
+* 2 2.5
+- 2.5 2.5
+- 2 2
+? a / 2 divides two ints, which gives 2 before it is stored. With 2.0, the division uses decimals.
+
+>>> code | Receipt
+Create a `string` called `item` with `Book`, an `int` called `count` with `3`, and a `double` called `price` with `4.5`. Print `3 x Book = 13.5`, working out the total from the variables.
+```starter
+using System;
+
+class Program {
+    static void Main() {
+
+    }
+}
+```
+```solution
+using System;
+
+class Program {
+    static void Main() {
+        string item = "Book";
+        int count = 3;
+        double price = 4.5;
+        Console.WriteLine(count + " x " + item + " = " + (count * price));
+    }
+}
+```
+```test
+out:
+3 x Book = 13.5
+```
+require: count\s*\*\s*price|price\s*\*\s*count :: Work out the total as count * price.
+hint: string item = "Book"; int count = 3; double price = 4.5;
+hint: Put the sum in brackets: (count * price), or + would join text first.
+
+card: Which C# type holds a number with a decimal point? :: double
+card: Why does 7 / 2 give 3 in C#? :: Both are ints, so the result is an int and the decimals are dropped.
+
+--- lesson cs-input | Input and parsing | 6 | input numbers types
+
+>>> read | Reading a line
+`Console.ReadLine()` reads one line of input as a `string`. To get a number, **parse** it:
+
+```csharp
+string name = Console.ReadLine();
+int age = int.Parse(Console.ReadLine());
+double height = double.Parse(Console.ReadLine());
+```
+
+If the text is not a number, `int.Parse` crashes with a `FormatException`. `int.TryParse` checks first, which you will use later.
+
+Useful: `Math.Max(a, b)`, `Math.Min`, `Math.Abs`, `Math.Round(x, 2)`, `Math.Sqrt`, and `%` for the remainder.
+
+>>> code | Rectangle
+Read a width and a height (whole numbers, one per line). Print the area and the perimeter like this:
+
+```
+Area: 12
+Perimeter: 14
+```
+```starter
+using System;
+
+class Program {
+    static void Main() {
+        int w = int.Parse(Console.ReadLine());
+
+    }
+}
+```
+```solution
+using System;
+
+class Program {
+    static void Main() {
+        int w = int.Parse(Console.ReadLine());
+        int h = int.Parse(Console.ReadLine());
+        Console.WriteLine("Area: " + (w * h));
+        Console.WriteLine("Perimeter: " + (2 * (w + h)));
+    }
+}
+```
+```test
+in:
+3
+4
+out:
+Area: 12
+Perimeter: 14
+```
+```test hidden
+in:
+10
+1
+out:
+Area: 10
+Perimeter: 22
+```
+hint: Read h the same way as w.
+hint: The perimeter is 2 * (w + h).
+
+>>> fix | Average
+This should print the average of two whole numbers with decimals, but for 3 and 4 it prints `3`. Fix it.
+```starter
+using System;
+
+class Program {
+    static void Main() {
+        int a = int.Parse(Console.ReadLine());
+        int b = int.Parse(Console.ReadLine());
+        Console.WriteLine((a + b) / 2);
+    }
+}
+```
+```solution
+using System;
+
+class Program {
+    static void Main() {
+        int a = int.Parse(Console.ReadLine());
+        int b = int.Parse(Console.ReadLine());
+        Console.WriteLine((a + b) / 2.0);
+    }
+}
+```
+```test
+in:
+3
+4
+out:
+3.5
+```
+```test
+in:
+10
+20
+out:
+15
+```
+hint: int divided by int drops the decimals. Make one side a double.
+
+card: How do you turn the text "42" into an int? :: int.Parse("42")
+card: What does Console.ReadLine() return? :: The next line of input, as a string.
+
+--- lesson cs-if | Decisions | 6 | if comparison booleans
+
+>>> read | if, else if, else
+```csharp
+int score = int.Parse(Console.ReadLine());
+if (score >= 90) {
+    Console.WriteLine("Excellent");
+} else if (score >= 50) {
+    Console.WriteLine("Pass");
+} else {
+    Console.WriteLine("Try again");
+}
+```
+
+Compare with `==`, `!=`, `<`, `>`, `<=`, `>=`. Combine with `&&` (and), `||` (or) and `!` (not). Conditions must be a `bool`: `if (score)` does not compile in C#.
+
+A `switch` picks between fixed values:
+
+```csharp
+switch (day) {
+    case "sat":
+    case "sun":
+        Console.WriteLine("Weekend");
+        break;
+    default:
+        Console.WriteLine("Weekday");
+        break;
+}
+```
+
+>>> code | Biggest of three
+Read three whole numbers and print the biggest. Use if, not Math.Max.
+```starter
+using System;
+
+class Program {
+    static void Main() {
+        int a = int.Parse(Console.ReadLine());
+        int b = int.Parse(Console.ReadLine());
+        int c = int.Parse(Console.ReadLine());
+
+    }
+}
+```
+```solution
+using System;
+
+class Program {
+    static void Main() {
+        int a = int.Parse(Console.ReadLine());
+        int b = int.Parse(Console.ReadLine());
+        int c = int.Parse(Console.ReadLine());
+        int best = a;
+        if (b > best) best = b;
+        if (c > best) best = c;
+        Console.WriteLine(best);
+    }
+}
+```
+```test
+in:
+3
+9
+4
+out:
+9
+```
+```test
+in:
+-1
+-7
+-3
+out:
+-1
+```
+```test hidden
+in:
+5
+5
+8
+out:
+8
+```
+forbid: Math\.Max :: Try it with if statements instead of Math.Max.
+hint: Keep the best so far in a variable, starting with a.
+hint: if (b > best) best = b; and the same for c.
+
+card: Can you write if (number) in C#? :: No. The condition must be a bool, such as number != 0.
+card: What does break do in a switch case? :: Ends that case, so the next one does not run too.
+
+=== unit loops | Loops and arrays
+Repeat code with loops and store many values in arrays and lists.
+
+--- lesson cs-loops | Loops | 6 | loops-for loops-while
+
+>>> read | for, while and foreach
+```csharp
+for (int i = 0; i < 3; i++) {
+    Console.WriteLine(i);
+}
+
+int n = 1;
+while (n < 100) {
+    n *= 2;
+}
+```
+
+`for` has a start, a condition and a step. `while` repeats while its condition is true. `break` leaves a loop and `continue` skips to the next round.
+
+>>> predict
+```code
+using System;
+class Program {
+    static void Main() {
+        int n = 1;
+        int steps = 0;
+        while (n < 50) {
+            n *= 3;
+            steps++;
+        }
+        Console.WriteLine(n + " " + steps);
+    }
+}
+```
+* 81 4
+- 27 3
+- 81 3
+? n goes 3, 9, 27, 81. That is four steps; 81 is not below 50, so the loop stops.
+
+>>> code | Triangle
+Read a number n and print a triangle of stars with n rows. For `3`:
+
+```
+*
+**
+***
+```
+```starter
+using System;
+
+class Program {
+    static void Main() {
+        int n = int.Parse(Console.ReadLine());
+
+    }
+}
+```
+```solution
+using System;
+
+class Program {
+    static void Main() {
+        int n = int.Parse(Console.ReadLine());
+        for (int i = 1; i <= n; i++) {
+            Console.WriteLine(new string('*', i));
+        }
+    }
+}
+```
+```test
+in:
+3
+out:
+*
+**
+***
+```
+```test hidden
+in:
+5
+out:
+*
+**
+***
+****
+*****
+```
+hint: Row i has i stars.
+hint: new string('*', i) makes a string of i stars. A loop inside a loop also works.
+
+>>> code | Collatz steps
+Read a positive number. While it is not 1: if it is even halve it, otherwise multiply by 3 and add 1. Print how many steps it takes to reach 1.
+```starter
+using System;
+
+class Program {
+    static void Main() {
+        long n = long.Parse(Console.ReadLine());
+
+    }
+}
+```
+```solution
+using System;
+
+class Program {
+    static void Main() {
+        long n = long.Parse(Console.ReadLine());
+        int steps = 0;
+        while (n != 1) {
+            if (n % 2 == 0) n /= 2;
+            else n = n * 3 + 1;
+            steps++;
+        }
+        Console.WriteLine(steps);
+    }
+}
+```
+```test
+in:
+6
+out:
+8
+```
+```test
+in:
+1
+out:
+0
+```
+```test hidden
+in:
+27
+out:
+111
+```
+hint: Loop while (n != 1), and count each step.
+
+card: Which loop suits "repeat until something happens"? :: while, because you don't know the number of rounds in advance.
+
+--- lesson cs-arrays | Arrays and lists | 7 | arrays generics
+
+>>> read | Arrays and List<T>
+An **array** has a fixed length:
+
+```csharp
+int[] scores = { 7, 9, 4 };
+Console.WriteLine(scores[0]);      // 7
+Console.WriteLine(scores.Length);  // 3
+foreach (int s in scores) {
+    Console.WriteLine(s);
+}
+```
+
+A `List<T>` can grow. Add `using System.Collections.Generic;` at the top.
+
+```csharp
+var names = new List<string>();
+names.Add("Ann");
+names.Add("Bo");
+Console.WriteLine(names.Count);    // 2
+names.Sort();
+Console.WriteLine(string.Join(", ", names));
+```
+
+To read numbers on one line: `string[] parts = Console.ReadLine().Split(' ');` then parse each part.
+
+>>> predict
+```code
+using System;
+using System.Collections.Generic;
+class Program {
+    static void Main() {
+        var list = new List<int> { 5, 3, 8 };
+        list.Remove(3);
+        list.Insert(0, 1);
+        Console.WriteLine(string.Join(",", list));
+    }
+}
+```
+* 1,5,8
+- 1,3,5,8
+- 5,8,1
+? Remove deletes the value 3, and Insert(0, 1) puts 1 at the front.
+
+>>> code | Even numbers only
+Read whole numbers on one line, separated by spaces. Print the even ones on one line, separated by spaces, in the same order.
+```starter
+using System;
+using System.Collections.Generic;
+
+class Program {
+    static void Main() {
+        string[] parts = Console.ReadLine().Split(' ');
+
+    }
+}
+```
+```solution
+using System;
+using System.Collections.Generic;
+
+class Program {
+    static void Main() {
+        string[] parts = Console.ReadLine().Split(' ');
+        var evens = new List<int>();
+        foreach (string p in parts) {
+            int n = int.Parse(p);
+            if (n % 2 == 0) evens.Add(n);
+        }
+        Console.WriteLine(string.Join(" ", evens));
+    }
+}
+```
+```test
+in:
+1 2 3 4 10
+out:
+2 4 10
+```
+```test hidden
+in:
+6
+out:
+6
+```
+hint: Loop over parts, parse each one, and keep the even ones in a List<int>.
+hint: string.Join(" ", evens) puts them on one line.
+
+card: What is the difference between an array and a List<T>? :: An array has a fixed length; a List can grow and shrink.
+card: How do you get the length of an array and of a List? :: array.Length and list.Count
+
+--- lesson cs-strings | Strings | 6 | strings methods
+
+>>> read | Working with text
+```csharp
+string s = "Hello World";
+Console.WriteLine(s.Length);            // 11
+Console.WriteLine(s.ToUpper());         // HELLO WORLD
+Console.WriteLine(s[0]);                // H
+Console.WriteLine(s.Substring(6));      // World
+Console.WriteLine(s.Contains("lo"));    // True
+Console.WriteLine(s.Replace("l", "L")); // HeLLo WorLd
+Console.WriteLine(s.IndexOf('o'));      // 4
+```
+
+Strings cannot change: methods give you a new string. A `char` is one character in single quotes, and `char.IsDigit(c)` or `char.IsUpper(c)` test it.
+
+>>> code | Password check
+Read a password. Print `strong` if it has at least 8 characters, at least one digit and at least one capital letter. Otherwise print `weak`.
+```starter
+using System;
+
+class Program {
+    static void Main() {
+        string pw = Console.ReadLine();
+
+    }
+}
+```
+```solution
+using System;
+
+class Program {
+    static void Main() {
+        string pw = Console.ReadLine();
+        bool digit = false, upper = false;
+        foreach (char c in pw) {
+            if (char.IsDigit(c)) digit = true;
+            if (char.IsUpper(c)) upper = true;
+        }
+        Console.WriteLine(pw.Length >= 8 && digit && upper ? "strong" : "weak");
+    }
+}
+```
+```test
+in:
+Secret123
+out:
+strong
+```
+```test
+in:
+secret123
+out:
+weak
+```
+```test
+in:
+Ab1
+out:
+weak
+```
+hint: Loop over each char of the password, and remember whether you saw a digit and a capital.
+hint: Then check pw.Length >= 8 && digit && upper.
+
+card: How do you check if a char is a digit? :: char.IsDigit(c)
+
+=== unit methods | Methods and classes
+Write your own methods and classes.
+
+--- lesson cs-methods | Methods | 7 | functions parameters return
+
+>>> read | Your own methods
+A **method** is a named block of code. For now, put `static` before it, next to `Main`:
+
+```csharp
+static int Square(int n) {
+    return n * n;
+}
+
+static void Main() {
+    Console.WriteLine(Square(4));   // 16
+}
+```
+
+The type before the name is what it returns. `void` means it returns nothing. Each parameter has a type too.
+
+>>> code | Is prime
+Write `static bool IsPrime(int n)` that returns true when n is a prime number (only divisible by 1 and itself; 1 is not prime). The program prints the primes up to the number read.
+```starter
+using System;
+using System.Collections.Generic;
+
+class Program {
+    static bool IsPrime(int n) {
+        return false;
+    }
+
+    static void Main() {
+        int max = int.Parse(Console.ReadLine());
+        var primes = new List<int>();
+        for (int i = 1; i <= max; i++) {
+            if (IsPrime(i)) primes.Add(i);
+        }
+        Console.WriteLine(string.Join(" ", primes));
+    }
+}
+```
+```solution
+using System;
+using System.Collections.Generic;
+
+class Program {
+    static bool IsPrime(int n) {
+        if (n < 2) return false;
+        for (int d = 2; d * d <= n; d++) {
+            if (n % d == 0) return false;
+        }
+        return true;
+    }
+
+    static void Main() {
+        int max = int.Parse(Console.ReadLine());
+        var primes = new List<int>();
+        for (int i = 1; i <= max; i++) {
+            if (IsPrime(i)) primes.Add(i);
+        }
+        Console.WriteLine(string.Join(" ", primes));
+    }
+}
+```
+```test
+in:
+20
+out:
+2 3 5 7 11 13 17 19
+```
+```test hidden
+in:
+2
+out:
+2
+```
+hint: Numbers below 2 are not prime.
+hint: Try dividing by every d from 2 upwards; if n % d == 0, it is not prime.
+hint: You only need to try d while d * d <= n.
+
+card: What does void mean before a method name? :: The method returns nothing.
+
+--- lesson cs-classes | Classes and objects | 8 | classes objects
+
+>>> read | Your own types
+```csharp
+class Pet {
+    public string Name;
+    public int Age;
+
+    public Pet(string name, int age) {
+        Name = name;
+        Age = age;
+    }
+
+    public string Describe() {
+        return Name + " is " + Age;
+    }
+}
+
+// in Main:
+Pet p = new Pet("Rex", 3);
+Console.WriteLine(p.Describe());
+```
+
+A **constructor** has the class name and no return type; it runs when you write `new`. `public` lets other code use a field or method; `private` keeps it inside the class.
+
+A **property** like `public int Age { get; private set; }` can be read from outside but only changed inside the class.
+
+>>> predict
+```code
+using System;
+class Counter {
+    public int Count { get; private set; }
+    public void Add(int n) { Count += n; }
+}
+class Program {
+    static void Main() {
+        var a = new Counter();
+        var b = a;
+        a.Add(2);
+        b.Add(3);
+        Console.WriteLine(a.Count);
+    }
+}
+```
+- 2
+* 5
+- 3
+? b = a does not copy the object: both names point to the same Counter.
+
+>>> code | Temperature log
+Finish the class `TempLog`: `Add(double t)` stores a reading, `Average()` returns the average, and `Highest()` returns the highest. The program reads readings until it sees `end`.
+```starter
+using System;
+using System.Collections.Generic;
+
+class TempLog {
+    private List<double> readings = new List<double>();
+
+    public void Add(double t) {
+    }
+
+    public double Average() {
+        return 0;
+    }
+
+    public double Highest() {
+        return 0;
+    }
+}
+
+class Program {
+    static void Main() {
+        var log = new TempLog();
+        string line;
+        while ((line = Console.ReadLine()) != "end") {
+            log.Add(double.Parse(line, System.Globalization.CultureInfo.InvariantCulture));
+        }
+        Console.WriteLine("Average: " + log.Average());
+        Console.WriteLine("Highest: " + log.Highest());
+    }
+}
+```
+```solution
+using System;
+using System.Collections.Generic;
+
+class TempLog {
+    private List<double> readings = new List<double>();
+
+    public void Add(double t) {
+        readings.Add(t);
+    }
+
+    public double Average() {
+        double sum = 0;
+        foreach (double r in readings) sum += r;
+        return sum / readings.Count;
+    }
+
+    public double Highest() {
+        double best = readings[0];
+        foreach (double r in readings) if (r > best) best = r;
+        return best;
+    }
+}
+
+class Program {
+    static void Main() {
+        var log = new TempLog();
+        string line;
+        while ((line = Console.ReadLine()) != "end") {
+            log.Add(double.Parse(line, System.Globalization.CultureInfo.InvariantCulture));
+        }
+        Console.WriteLine("Average: " + log.Average());
+        Console.WriteLine("Highest: " + log.Highest());
+    }
+}
+```
+```test
+in:
+18.5
+21
+16
+end
+out:
+Average: 18.5
+Highest: 21
+```
+hint: Add puts t in the readings list.
+hint: Average adds all readings and divides by readings.Count.
+
+card: When does a constructor run? :: When an object is created with new.
+card: What does private mean? :: Only code inside the same class can use it.
+
+--- lesson cs-dict | Dictionaries and LINQ | 8 | maps linq
+
+>>> read | Look-ups and queries
+A `Dictionary<TKey, TValue>` maps keys to values:
+
+```csharp
+var stock = new Dictionary<string, int>();
+stock["apples"] = 5;
+stock["apples"] += 2;
+if (stock.ContainsKey("pears")) { /* ... */ }
+foreach (var pair in stock) {
+    Console.WriteLine(pair.Key + ": " + pair.Value);
+}
+```
+
+**LINQ** (add `using System.Linq;`) asks questions about collections:
+
+```csharp
+int[] nums = { 5, 2, 8, 1 };
+var big = nums.Where(n => n > 3).OrderBy(n => n);   // 5, 8
+Console.WriteLine(nums.Sum() + " " + nums.Max());     // 16 8
+```
+
+`n => n > 3` is a **lambda**: a small function written in place.
+
+>>> predict
+```code
+using System;
+using System.Linq;
+class Program {
+    static void Main() {
+        int[] nums = { 4, 7, 2, 9, 6 };
+        var result = nums.Where(n => n % 2 == 0).Select(n => n * 10);
+        Console.WriteLine(string.Join(" ", result));
+    }
+}
+```
+* 40 20 60
+- 20 40 60
+- 70 90
+? Where keeps the even numbers in their order; Select multiplies each by 10.
+
+>>> code | Letter counts
+Read a word and print each letter with how often it appears, in alphabetical order, as `letter: count`.
+```starter
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+class Program {
+    static void Main() {
+        string word = Console.ReadLine();
+
+    }
+}
+```
+```solution
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+class Program {
+    static void Main() {
+        string word = Console.ReadLine();
+        var counts = new Dictionary<char, int>();
+        foreach (char c in word) {
+            if (counts.ContainsKey(c)) counts[c]++;
+            else counts[c] = 1;
+        }
+        foreach (char c in counts.Keys.OrderBy(k => k)) {
+            Console.WriteLine(c + ": " + counts[c]);
+        }
+    }
+}
+```
+```test
+in:
+banana
+out:
+a: 3
+b: 1
+n: 2
+```
+hint: A Dictionary<char, int> can count letters. Use ContainsKey before adding one.
+hint: counts.Keys.OrderBy(k => k) gives the letters in order.
+
+card: What does Where do in LINQ? :: Keeps only the items for which the lambda returns true.
+
+=== unit objects | Projects
+Bigger programs that bring it together.
+
+--- lesson cs-errors | Handling errors | 6 | errors try
+
+>>> read | try and catch
+When something fails at run time, C# throws an **exception**. Catch it to carry on:
+
+```csharp
+try {
+    int n = int.Parse(Console.ReadLine());
+    Console.WriteLine(100 / n);
+} catch (FormatException) {
+    Console.WriteLine("Not a number");
+} catch (DivideByZeroException) {
+    Console.WriteLine("Cannot divide by zero");
+}
+```
+
+Or avoid the exception: `int.TryParse(text, out n)` returns false instead of crashing.
+
+>>> code | Safe divide
+Read two lines. Print the first number divided by the second as a whole number. Print `Not a number` if either line is not a whole number, and `Cannot divide by zero` if the second is 0.
+```starter
+using System;
+
+class Program {
+    static void Main() {
+
+    }
+}
+```
+```solution
+using System;
+
+class Program {
+    static void Main() {
+        try {
+            int a = int.Parse(Console.ReadLine());
+            int b = int.Parse(Console.ReadLine());
+            Console.WriteLine(a / b);
+        } catch (FormatException) {
+            Console.WriteLine("Not a number");
+        } catch (DivideByZeroException) {
+            Console.WriteLine("Cannot divide by zero");
+        }
+    }
+}
+```
+```test
+in:
+10
+3
+out:
+3
+```
+```test
+in:
+ten
+3
+out:
+Not a number
+```
+```test
+in:
+5
+0
+out:
+Cannot divide by zero
+```
+hint: Put both parses and the division inside try.
+hint: One catch for FormatException, one for DivideByZeroException.
+
+card: What does int.TryParse do differently from int.Parse? :: Returns false instead of throwing when the text is not a number.
+
+--- lesson cs-project-inventory | Project: inventory | 10 | classes maps
+
+>>> code | Inventory
+Keep a shop's stock. The first line is the number of commands. Commands:
+
+- `add <item> <n>`: add n of an item
+- `sell <item> <n>`: remove n, or print `Not enough <item>` if there are fewer
+- `report`: print every item with stock above 0, alphabetically, as `item: n`
+```starter
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+class Program {
+    static void Main() {
+        var stock = new Dictionary<string, int>();
+        int count = int.Parse(Console.ReadLine());
+
+    }
+}
+```
+```solution
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+class Program {
+    static void Main() {
+        var stock = new Dictionary<string, int>();
+        int count = int.Parse(Console.ReadLine());
+        for (int i = 0; i < count; i++) {
+            string[] p = Console.ReadLine().Split(' ');
+            if (p[0] == "add") {
+                int have;
+                stock.TryGetValue(p[1], out have);
+                stock[p[1]] = have + int.Parse(p[2]);
+            } else if (p[0] == "sell") {
+                int have;
+                stock.TryGetValue(p[1], out have);
+                int n = int.Parse(p[2]);
+                if (have < n) Console.WriteLine("Not enough " + p[1]);
+                else stock[p[1]] = have - n;
+            } else if (p[0] == "report") {
+                foreach (var item in stock.Keys.OrderBy(k => k)) {
+                    if (stock[item] > 0) Console.WriteLine(item + ": " + stock[item]);
+                }
+            }
+        }
+    }
+}
+```
+```test
+in:
+6
+add pens 10
+add cups 2
+sell cups 3
+sell pens 4
+add apples 1
+report
+out:
+Not enough cups
+apples: 1
+cups: 2
+pens: 6
+```
+hint: Split each line into its parts with Split(' ').
+hint: TryGetValue gives 0 for an item that is not there yet.
+hint: For the report, loop over stock.Keys.OrderBy(k => k).

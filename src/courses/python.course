@@ -1,0 +1,1298 @@
+course python | Python | main.py
+about: A friendly first language. Used for data, automation, AI and science, and it reads almost like English.
+
+=== placement
+>>> predict
+```code
+print(2 + 3 * 4)
+```
+* 14
+- 20
+- 2 + 3 * 4
+? Multiplication happens before addition, just like in maths.
+unit: basics
+
+>>> predict
+```code
+count = 0
+while count < 3:
+    count = count + 1
+print(count)
+```
+- 2
+* 3
+- 4
+? The loop stops as soon as count reaches 3.
+unit: loops
+
+>>> predict
+```code
+words = ["red", "green", "blue"]
+print(words[1], len(words))
+```
+- red 3
+* green 3
+- green 2
+? List positions start at 0, so position 1 is the second item.
+unit: loops
+
+>>> predict
+```code
+def double(n):
+    return n * 2
+
+print(double(double(3)))
+```
+- 6
+* 12
+- 9
+? double(3) is 6, and double(6) is 12.
+unit: functions
+
+>>> predict
+```code
+ages = {"ann": 30, "bo": 25}
+ages["bo"] += 1
+print(sorted(ages.values()))
+```
+* [26, 30]
+- [25, 30]
+- [30, 26]
+? bo becomes 26, and sorted puts the values from small to large.
+unit: projects
+
+=== unit basics | First steps
+Print text, store values in variables, do sums and make your program choose.
+
+--- lesson py-hello | Hello, Python | 4 | print strings
+
+>>> read | Your first line of code
+A program is a list of instructions the computer follows from top to bottom.
+
+In Python, `print` shows something on the screen. Whatever you put between the brackets is printed. Text goes inside quotes, so Python knows it is text and not a command.
+
+```python
+print("Hello, world!")
+```
+
+Text in quotes is called a **string**. You can use double quotes `"like this"` or single quotes `'like this'`.
+
+>>> predict
+What does this program print?
+```code
+print("Coding")
+print("is fun")
+```
+* Coding\nis fun
+- Coding is fun
+- "Coding"\n"is fun"
+? Each print starts a new line, and the quotes are not printed. They only mark where the text starts and ends.
+
+>>> code | Say hello
+Write a program that prints exactly `Hello, world!`
+
+Click **Run** to try it, and **Check** when you think it is right.
+```starter
+# Type your code below this line
+
+```
+```solution
+print("Hello, world!")
+```
+```test
+out:
+Hello, world!
+```
+hint: Use print with the text inside quotes: print("...")
+hint: Check the comma, the capital H and the exclamation mark. The output has to match exactly.
+
+>>> code | Two lines
+Print these two lines, in this order:
+
+```
+I am learning Python.
+One line at a time.
+```
+```starter
+print("I am learning Python.")
+
+```
+```solution
+print("I am learning Python.")
+print("One line at a time.")
+```
+```test
+out:
+I am learning Python.
+One line at a time.
+```
+hint: Each print makes its own line. Add a second print below the first.
+
+card: What does print do in Python? :: It shows a value on the screen, followed by a new line.
+card: What is a string? :: A piece of text, written between quotes, such as "Hello".
+
+--- lesson py-vars | Variables | 5 | variables strings print
+
+>>> read | Giving values a name
+A **variable** is a name that holds a value. You create one with `=`.
+
+```python
+name = "Sam"
+age = 12
+print(name)
+print(age)
+```
+
+Read `=` as "becomes": `name` becomes "Sam". Later you can change it, and the variable remembers only the newest value.
+
+Numbers are written without quotes. `12` is a number, but `"12"` is text.
+
+>>> predict
+```code
+city = "Paris"
+city = "Tokyo"
+print(city)
+```
+- Paris
+* Tokyo
+- Paris\nTokyo
+? A variable keeps only its newest value. The second line replaced "Paris".
+
+>>> read | Putting values in text
+An **f-string** lets you put variables inside text. Write `f` before the quotes and the variable between curly brackets:
+
+```python
+name = "Sam"
+age = 12
+print(f"{name} is {age} years old.")
+```
+
+That prints `Sam is 12 years old.` You can also give print several values separated by commas. It puts a space between them: `print(name, age)` prints `Sam 12`.
+
+>>> code | About you
+Create a variable `language` that holds the text `Python`, and a variable `lessons` that holds the number `15`.
+
+Then print exactly: `Python has 15 lessons here.` using an f-string with both variables.
+```starter
+language =
+lessons =
+
+```
+```solution
+language = "Python"
+lessons = 15
+print(f"{language} has {lessons} lessons here.")
+```
+```test
+out:
+Python has 15 lessons here.
+```
+require: \{language\} :: Use the variable language inside an f-string, like {language}.
+require: \{lessons\} :: Use the variable lessons inside an f-string, like {lessons}.
+hint: Start the text with f, like f"...", and put {language} where the word should go.
+hint: print(f"{language} has {lessons} lessons here.")
+
+>>> blank
+Fill in the gap so the program prints `Hi, Mo!`
+```code
+name = "Mo"
+print(___"Hi, {name}!")
+```
+answer: f | F
+```out
+Hi, Mo!
+```
+
+card: How do you create a variable in Python? :: Write a name, = and a value: score = 10
+card: What does f"{name}" do? :: It puts the value of the variable name inside the text (an f-string).
+
+--- lesson py-input | Input and numbers | 6 | input numbers math
+
+>>> read | Asking the user
+`input()` waits for the user to type a line, and gives you that line as a string.
+
+```python
+name = input()
+print(f"Nice to meet you, {name}.")
+```
+
+In Indent, what the user types comes from the **Input** box under the editor. Each line in that box is one answer to one `input()`.
+
+>>> read | Turning text into numbers
+`input()` always gives you text. To do sums, turn it into a number with `int()` for whole numbers or `float()` for numbers with a decimal point.
+
+```python
+age = int(input())
+print(age + 1)
+```
+
+Python can add `+`, subtract `-`, multiply `*` and divide `/`. Also useful: `//` divides and drops the remainder, `%` gives the remainder, and `**` raises to a power.
+
+>>> predict
+```code
+print(7 // 2, 7 % 2, 2 ** 3)
+```
+* 3 1 8
+- 3.5 1 6
+- 3 0 8
+? 7 // 2 is 3 (whole times), 7 % 2 is 1 (what is left), and 2 ** 3 is 2 × 2 × 2.
+
+>>> code | Double it
+Read a whole number and print it doubled.
+
+For example, if the input is `21`, print `42`.
+```starter
+number = input()
+
+```
+```solution
+number = int(input())
+print(number * 2)
+```
+```test
+in:
+21
+out:
+42
+```
+```test hidden
+in:
+-5
+out:
+-10
+```
+hint: input() gives text. Wrap it in int(...) first.
+hint: number = int(input()) then print(number * 2)
+
+>>> fix | Fix the total
+This program should read two prices on two lines and print their total. It prints the wrong thing. Fix it.
+
+With input `3` and `4`, it should print `7`.
+```starter
+a = input()
+b = input()
+print(a + b)
+```
+```solution
+a = int(input())
+b = int(input())
+print(a + b)
+```
+```test
+in:
+3
+4
+out:
+7
+```
+```test
+in:
+10
+25
+out:
+35
+```
+hint: Run it with 3 and 4. It prints 34: adding two pieces of text glues them together.
+hint: Turn both inputs into numbers with int().
+
+card: What type does input() give you? :: Always a string (text). Use int() or float() to turn it into a number.
+card: What do // and % do? :: // divides without the remainder; % gives just the remainder. 7 // 2 is 3 and 7 % 2 is 1.
+
+--- lesson py-if | Making decisions | 6 | if comparison booleans
+
+>>> read | if, elif and else
+`if` runs code only when a condition is true. The code that belongs to it is **indented**: moved right by four spaces.
+
+```python
+temp = int(input())
+if temp > 25:
+    print("Hot")
+elif temp > 15:
+    print("Mild")
+else:
+    print("Cold")
+```
+
+Python checks from the top and runs the first branch that is true. Comparisons: `==` equal, `!=` not equal, `<`, `>`, `<=`, `>=`. Combine conditions with `and`, `or` and `not`.
+
+Note the colon `:` at the end of each `if`, `elif` and `else` line.
+
+>>> predict
+```code
+x = 10
+if x > 5:
+    print("big")
+if x > 8:
+    print("bigger")
+else:
+    print("small")
+```
+* big\nbigger
+- big
+- bigger
+? These are two separate if statements, so both are checked. Both conditions are true.
+
+>>> code | Even or odd
+Read a whole number. Print `even` if it is even and `odd` if it is not.
+```starter
+n = int(input())
+
+```
+```solution
+n = int(input())
+if n % 2 == 0:
+    print("even")
+else:
+    print("odd")
+```
+```test
+in:
+4
+out:
+even
+```
+```test
+in:
+7
+out:
+odd
+```
+```test hidden
+in:
+0
+out:
+even
+```
+hint: A number is even when dividing by 2 leaves no remainder. The remainder is n % 2.
+hint: if n % 2 == 0: then print("even"), else print("odd").
+
+>>> code | Ticket price
+A cinema charges by age: under 12 pays `5`, 65 and over pays `6`, everyone else pays `10`.
+
+Read an age and print the price.
+```starter
+age = int(input())
+
+```
+```solution
+age = int(input())
+if age < 12:
+    print(5)
+elif age >= 65:
+    print(6)
+else:
+    print(10)
+```
+```test
+in:
+8
+out:
+5
+```
+```test
+in:
+70
+out:
+6
+```
+```test
+in:
+30
+out:
+10
+```
+```test hidden
+in:
+12
+out:
+10
+```
+```test hidden
+in:
+65
+out:
+6
+```
+hint: Use if, elif and else: three branches for three prices.
+hint: Watch the edges: 12 is not under 12, and 65 counts as 65 and over (>=).
+
+card: What does elif mean? :: "else if": checked only when the conditions above it were false.
+card: What is the difference between = and ==? :: = stores a value in a variable; == compares two values.
+
+=== unit loops | Repeating things
+Loops, text and lists: do something many times without writing it many times.
+
+--- lesson py-while | While loops | 6 | loops-while
+
+>>> read | Repeat while something is true
+A `while` loop repeats its indented block as long as its condition is true.
+
+```python
+count = 1
+while count <= 3:
+    print(count)
+    count = count + 1
+print("Done")
+```
+
+This prints 1, 2 and 3, then `Done`. Each time round, `count` grows by one, until `count <= 3` is false.
+
+If the condition never becomes false, the loop never stops. Indent stops programs that run too long, so you can experiment safely.
+
+A shorter way to write `count = count + 1` is `count += 1`.
+
+>>> predict
+```code
+n = 10
+while n > 0:
+    n -= 4
+print(n)
+```
+- 0
+* -2
+- 2
+? n goes 10, 6, 2, -2. The loop checks n > 0 before each round and stops at -2.
+
+>>> code | Countdown
+Read a whole number and count down from it to 1, one number per line. Then print `Liftoff!`
+```starter
+n = int(input())
+
+```
+```solution
+n = int(input())
+while n > 0:
+    print(n)
+    n -= 1
+print("Liftoff!")
+```
+```test
+in:
+3
+out:
+3
+2
+1
+Liftoff!
+```
+```test hidden
+in:
+1
+out:
+1
+Liftoff!
+```
+require: \bwhile\b :: Use a while loop for this one.
+hint: Loop while n > 0. Inside, print n and then make it one smaller.
+hint: Put print("Liftoff!") after the loop, not indented.
+
+>>> code | Add them up
+Read numbers, one per line, until the user types `0`. Then print their total.
+
+With input `5`, `10`, `0`, print `15`.
+```starter
+total = 0
+
+```
+```solution
+total = 0
+n = int(input())
+while n != 0:
+    total += n
+    n = int(input())
+print(total)
+```
+```test
+in:
+5
+10
+0
+out:
+15
+```
+```test
+in:
+0
+out:
+0
+```
+```test hidden
+in:
+1
+2
+3
+4
+0
+out:
+10
+```
+hint: Read the first number before the loop, and read the next one at the end of each round.
+hint: The loop condition is n != 0.
+
+card: When does a while loop stop? :: When its condition is false at the moment it is checked.
+card: What does total += n mean? :: total = total + n
+
+--- lesson py-for | For loops and range | 6 | loops-for range
+
+>>> read | Repeat for each item
+A `for` loop runs once for each item. `range(n)` gives the numbers 0 up to, but not including, n.
+
+```python
+for i in range(3):
+    print(i)
+```
+
+That prints 0, 1 and 2. `range(1, 4)` gives 1, 2, 3. `range(0, 10, 2)` counts in steps of 2.
+
+You can also loop over the letters of a string:
+
+```python
+for letter in "hey":
+    print(letter)
+```
+
+>>> predict
+```code
+total = 0
+for i in range(1, 5):
+    total += i
+print(total)
+```
+- 15
+* 10
+- 4
+? range(1, 5) is 1, 2, 3 and 4. Their sum is 10. The 5 is not included.
+
+>>> code | Times table
+Read a number and print its times table from 1 to 5, like this for `3`:
+
+```
+3 x 1 = 3
+3 x 2 = 6
+3 x 3 = 9
+3 x 4 = 12
+3 x 5 = 15
+```
+```starter
+n = int(input())
+
+```
+```solution
+n = int(input())
+for i in range(1, 6):
+    print(f"{n} x {i} = {n * i}")
+```
+```test
+in:
+3
+out:
+3 x 1 = 3
+3 x 2 = 6
+3 x 3 = 9
+3 x 4 = 12
+3 x 5 = 15
+```
+```test hidden
+in:
+7
+out:
+7 x 1 = 7
+7 x 2 = 14
+7 x 3 = 21
+7 x 4 = 28
+7 x 5 = 35
+```
+require: \bfor\b :: Use a for loop.
+hint: for i in range(1, 6): goes from 1 to 5.
+hint: print(f"{n} x {i} = {n * i}")
+
+>>> order
+Put the lines in order so the program prints the even numbers from 2 to 6.
+```lines
+for n in range(2, 7):
+    if n % 2 == 0:
+        print(n)
+```
+```out
+2
+4
+6
+```
+
+card: What numbers does range(2, 5) give? :: 2, 3 and 4. The end number is never included.
+card: What is a for loop for? :: Doing something once for each item, such as each number in a range or each letter in a string.
+
+--- lesson py-strings | Working with text | 7 | strings indexing methods
+
+>>> read | Letters, lengths and slices
+Each letter in a string has a position, called an **index**, starting at 0.
+
+```python
+word = "Python"
+print(word[0])     # P
+print(word[-1])    # n, the last letter
+print(len(word))   # 6
+print(word[0:3])   # Pyt, a slice: from 0 up to, not including, 3
+```
+
+Strings have **methods**, actions you call with a dot: `word.upper()` gives `PYTHON`, `word.lower()`, `word.replace("y", "i")`, and `" hi ".strip()` removes the spaces around.
+
+Lines starting with `#` are **comments**. Python ignores them; they are notes for people.
+
+>>> predict
+```code
+s = "banana"
+print(s.count("a"), s[1:4], s.upper()[0])
+```
+* 3 ana B
+- 3 ban B
+- 2 ana b
+? There are three a's, the slice 1:4 is "ana", and the first letter of "BANANA" is B.
+
+>>> code | Initials
+Read a first name and a last name on two lines. Print the initials in capitals, each followed by a dot.
+
+For `ada` and `lovelace`, print `A.L.`
+```starter
+first = input()
+last = input()
+
+```
+```solution
+first = input()
+last = input()
+print(f"{first[0].upper()}.{last[0].upper()}.")
+```
+```test
+in:
+ada
+lovelace
+out:
+A.L.
+```
+```test hidden
+in:
+Grace
+hopper
+out:
+G.H.
+```
+hint: first[0] is the first letter. .upper() makes it a capital.
+hint: print(f"{first[0].upper()}.{last[0].upper()}.")
+
+>>> code | Count the vowels
+Read a line of text and print how many vowels (a, e, i, o, u) it has. Count capital vowels too.
+```starter
+text = input()
+
+```
+```solution
+text = input()
+count = 0
+for letter in text.lower():
+    if letter in "aeiou":
+        count += 1
+print(count)
+```
+```test
+in:
+Hello World
+out:
+3
+```
+```test
+in:
+AEIOU and sky
+out:
+6
+```
+```test hidden
+in:
+rhythm
+out:
+0
+```
+hint: Loop over the letters of text.lower(), so capitals count too.
+hint: letter in "aeiou" is True when the letter is a vowel.
+
+card: What is the index of the first letter of a string? :: 0. The last letter is at -1.
+card: What does len("cat") give? :: 3, the number of characters.
+
+--- lesson py-lists | Lists | 7 | lists loops-for
+
+>>> read | Many values in one variable
+A **list** holds several values in order, between square brackets.
+
+```python
+scores = [8, 5, 9]
+scores.append(7)       # add to the end
+print(scores[0])       # 8
+print(len(scores))     # 4
+print(sum(scores), max(scores), min(scores))
+for s in scores:
+    print(s)
+```
+
+`sorted(scores)` gives a sorted copy. `scores.sort()` sorts the list itself. `x in scores` checks whether a value is in the list.
+
+To read several numbers typed on one line, split the line and convert each part:
+
+```python
+numbers = [int(x) for x in input().split()]
+```
+
+>>> predict
+```code
+items = [3, 1, 2]
+items.append(5)
+items.sort()
+print(items, items[-1])
+```
+* [1, 2, 3, 5] 5
+- [3, 1, 2, 5] 5
+- [1, 2, 3, 5] 1
+? After append the list is [3, 1, 2, 5]; sort puts it in order; [-1] is the last item.
+
+>>> code | Above average
+Read numbers on one line, separated by spaces. Print how many are above their average.
+
+For `1 2 3 4 10`, the average is 4, so print `1`.
+```starter
+numbers = [int(x) for x in input().split()]
+
+```
+```solution
+numbers = [int(x) for x in input().split()]
+average = sum(numbers) / len(numbers)
+count = 0
+for n in numbers:
+    if n > average:
+        count += 1
+print(count)
+```
+```test
+in:
+1 2 3 4 10
+out:
+1
+```
+```test
+in:
+5 5 5
+out:
+0
+```
+```test hidden
+in:
+1 9 2 8
+out:
+2
+```
+hint: The average is sum(numbers) / len(numbers).
+hint: Loop over the numbers and count the ones greater than the average.
+
+>>> fix | Last item
+This should print the last name in the list, but it crashes. Fix it without typing the name.
+```starter
+names = ["Ann", "Bo", "Cy"]
+print(names[3])
+```
+```solution
+names = ["Ann", "Bo", "Cy"]
+print(names[-1])
+```
+```test
+out:
+Cy
+```
+forbid: "Cy"\s*\) :: Get it from the list instead of typing "Cy".
+hint: Three items have the indexes 0, 1 and 2. There is no index 3.
+hint: names[-1] always gives the last item, whatever the length.
+
+card: How do you add an item to the end of a list? :: list.append(item)
+card: What does "IndexError: list index out of range" mean? :: You asked for a position the list does not have, often one past the end.
+
+=== unit functions | Organising code
+Write your own functions, keep data in dictionaries and handle errors.
+
+--- lesson py-functions | Functions | 7 | functions parameters return
+
+>>> read | Name a piece of code
+A **function** is a named block of code you can use again. Define it with `def`, then call it by name.
+
+```python
+def greet(name):
+    return f"Hello, {name}!"
+
+print(greet("Ann"))
+print(greet("Bo"))
+```
+
+`name` is a **parameter**: a variable that gets its value when the function is called. `return` sends a value back to where the function was called. Code after `return` does not run.
+
+A function without `return` gives back `None`.
+
+>>> predict
+```code
+def area(w, h):
+    return w * h
+
+print(area(3, 4) + area(1, 2))
+```
+- 10
+* 14
+- 24
+? area(3, 4) is 12 and area(1, 2) is 2. Together that is 14.
+
+>>> code | Bigger of two
+Write a function `biggest(a, b)` that returns the larger of two numbers. Do not use `max`.
+
+The program below reads two numbers and prints `biggest(a, b)`; leave that part as it is.
+```starter
+def biggest(a, b):
+    pass
+
+
+a = int(input())
+b = int(input())
+print(biggest(a, b))
+```
+```solution
+def biggest(a, b):
+    if a > b:
+        return a
+    return b
+
+
+a = int(input())
+b = int(input())
+print(biggest(a, b))
+```
+```test
+in:
+3
+9
+out:
+9
+```
+```test
+in:
+12
+-4
+out:
+12
+```
+```test hidden
+in:
+5
+5
+out:
+5
+```
+forbid: \bmax\( :: Try it without max(): use an if.
+hint: Replace pass with an if that compares a and b.
+hint: if a > b: return a, otherwise return b.
+
+>>> code | Is it a palindrome?
+Write `is_palindrome(word)` that returns `True` when a word reads the same backwards, ignoring capitals. Then print the result for the word that is read.
+
+Tip: `word[::-1]` is the word reversed.
+```starter
+def is_palindrome(word):
+    pass
+
+
+print(is_palindrome(input()))
+```
+```solution
+def is_palindrome(word):
+    word = word.lower()
+    return word == word[::-1]
+
+
+print(is_palindrome(input()))
+```
+```test
+in:
+Level
+out:
+True
+```
+```test
+in:
+python
+out:
+False
+```
+```test hidden
+in:
+a
+out:
+True
+```
+hint: Make the word lowercase first, so "L" and "l" match.
+hint: return word == word[::-1]
+
+card: What does return do? :: It ends the function and sends a value back to the caller.
+card: What is a parameter? :: A name in a function definition that receives a value when the function is called.
+
+--- lesson py-dicts | Dictionaries | 7 | dicts loops-for
+
+>>> read | Look things up by name
+A **dictionary** stores pairs: a **key** and its **value**. Use it to look things up.
+
+```python
+stock = {"apples": 5, "pears": 2}
+print(stock["apples"])       # 5
+stock["kiwis"] = 8           # add a pair
+stock["pears"] += 1          # change a value
+for fruit, amount in stock.items():
+    print(fruit, amount)
+```
+
+`"apples" in stock` checks if a key exists. `stock.get("plums", 0)` gives 0 instead of an error when the key is missing.
+
+>>> predict
+```code
+counts = {}
+for ch in "hello":
+    counts[ch] = counts.get(ch, 0) + 1
+print(counts["l"], len(counts))
+```
+* 2 4
+- 2 5
+- 1 4
+? "l" appears twice. The keys are h, e, l and o: four different letters.
+
+>>> code | Word counter
+Read a line of words. Print each different word with how often it appears, in the order each word first appears, as `word count`.
+```starter
+words = input().split()
+
+```
+```solution
+words = input().split()
+counts = {}
+for w in words:
+    counts[w] = counts.get(w, 0) + 1
+for w, n in counts.items():
+    print(w, n)
+```
+```test
+in:
+the cat and the hat
+out:
+the 2
+cat 1
+and 1
+hat 1
+```
+```test hidden
+in:
+go go go
+out:
+go 3
+```
+hint: Start with an empty dictionary, counts = {}.
+hint: counts[w] = counts.get(w, 0) + 1 adds one, starting from 0.
+
+card: How do you read a dictionary value without an error when the key may be missing? :: d.get(key, default), for example d.get("x", 0)
+card: How do you loop over keys and values together? :: for key, value in d.items():
+
+--- lesson py-errors | When things go wrong | 6 | errors try
+
+>>> read | Reading an error
+When Python cannot run a line, it stops and shows an **error**. The last line names the problem, and the line number tells you where.
+
+- `NameError`: you used a name that does not exist, often a typo.
+- `TypeError`: you mixed types, such as adding text to a number.
+- `ValueError`: the type is right but the value is not, such as `int("abc")`.
+- `IndentationError`: the spaces at the start of a line are wrong.
+
+You can catch errors with `try` and `except`, so your program can carry on:
+
+```python
+try:
+    n = int(input())
+    print(n * 2)
+except ValueError:
+    print("That is not a number.")
+```
+
+>>> predict
+```code
+try:
+    print(10 / 0)
+except ZeroDivisionError:
+    print("no")
+print("end")
+```
+- 10\nend
+* no\nend
+- no
+? Dividing by zero raises ZeroDivisionError. The except block catches it, and the program carries on to the last line.
+
+>>> code | Safe number
+Read a line. If it is a whole number, print it squared. If it is not, print `Not a number`.
+```starter
+text = input()
+
+```
+```solution
+text = input()
+try:
+    n = int(text)
+    print(n * n)
+except ValueError:
+    print("Not a number")
+```
+```test
+in:
+5
+out:
+25
+```
+```test
+in:
+five
+out:
+Not a number
+```
+```test hidden
+in:
+-3
+out:
+9
+```
+require: \btry\b :: Use try and except.
+hint: Put int(text) inside try:, and the message under except ValueError:.
+
+card: Which error does int("abc") raise? :: ValueError
+card: What does a try/except block do? :: Runs the code in try; if a named error happens, runs the except block instead of crashing.
+
+=== unit projects | Bigger programs
+Put it together: classes and complete little programs.
+
+--- lesson py-classes | Your own types | 8 | classes objects
+
+>>> read | Classes and objects
+A **class** is a blueprint for your own kind of value. Each value made from it is an **object**.
+
+```python
+class Dog:
+    def __init__(self, name):
+        self.name = name
+        self.tricks = []
+
+    def learn(self, trick):
+        self.tricks.append(trick)
+
+rex = Dog("Rex")
+rex.learn("sit")
+print(rex.name, rex.tricks)
+```
+
+`__init__` runs when an object is made. `self` is the object itself, so `self.name` is that dog's name. Functions inside a class are called **methods**.
+
+>>> predict
+```code
+class Counter:
+    def __init__(self):
+        self.n = 0
+    def tick(self):
+        self.n += 1
+        return self.n
+
+a = Counter()
+b = Counter()
+a.tick()
+a.tick()
+print(a.tick(), b.tick())
+```
+* 3 1
+- 1 1
+- 3 3
+? Each object has its own n. a ticks three times, b only once.
+
+>>> code | Bank account
+Finish the `Account` class: `deposit(amount)` adds money, and `withdraw(amount)` takes it out only if there is enough. If there is not enough, it leaves the balance as it is and returns `False`; otherwise it returns `True`.
+
+The lines below the class run commands like `deposit 50` and print the balance at the end.
+```starter
+class Account:
+    def __init__(self):
+        self.balance = 0
+
+    def deposit(self, amount):
+        pass
+
+    def withdraw(self, amount):
+        pass
+
+
+acc = Account()
+for _ in range(int(input())):
+    action, amount = input().split()
+    if action == "deposit":
+        acc.deposit(int(amount))
+    elif not acc.withdraw(int(amount)):
+        print("Not enough money")
+print(acc.balance)
+```
+```solution
+class Account:
+    def __init__(self):
+        self.balance = 0
+
+    def deposit(self, amount):
+        self.balance += amount
+
+    def withdraw(self, amount):
+        if amount > self.balance:
+            return False
+        self.balance -= amount
+        return True
+
+
+acc = Account()
+for _ in range(int(input())):
+    action, amount = input().split()
+    if action == "deposit":
+        acc.deposit(int(amount))
+    elif not acc.withdraw(int(amount)):
+        print("Not enough money")
+print(acc.balance)
+```
+```test
+in:
+3
+deposit 50
+withdraw 20
+withdraw 100
+out:
+Not enough money
+30
+```
+```test hidden
+in:
+2
+deposit 10
+withdraw 10
+out:
+0
+```
+hint: deposit adds to self.balance.
+hint: In withdraw, check amount > self.balance first and return False; otherwise subtract and return True.
+
+card: What is self in a method? :: The object the method was called on.
+card: When does __init__ run? :: Automatically, when a new object is made from the class.
+
+--- lesson py-project-grades | Project: grade report | 10 | lists dicts functions
+
+>>> read | The plan
+Time to combine what you know. A teacher types each student's name and score. Your program prints a report.
+
+Break it into small steps: read the data, work out each grade with a function, then print. Writing the function first lets you test the hardest part on its own.
+
+>>> code | Grade report
+The first line is how many students there are. Each next line is a name and a score from 0 to 100.
+
+Print each student as `name: grade`, where 90 and up is `A`, 75 and up is `B`, 50 and up is `C`, and below 50 is `F`. Then print `Average: ` with the average score rounded to one decimal place, using `round(x, 1)`.
+```starter
+def grade(score):
+    pass
+
+
+```
+```solution
+def grade(score):
+    if score >= 90:
+        return "A"
+    if score >= 75:
+        return "B"
+    if score >= 50:
+        return "C"
+    return "F"
+
+
+count = int(input())
+total = 0
+for _ in range(count):
+    name, score = input().split()
+    score = int(score)
+    total += score
+    print(f"{name}: {grade(score)}")
+print(f"Average: {round(total / count, 1)}")
+```
+```test
+in:
+3
+Ann 92
+Bo 74
+Cy 50
+out:
+Ann: A
+Bo: C
+Cy: C
+Average: 72.0
+```
+```test hidden
+in:
+2
+Di 75
+Ed 10
+out:
+Di: B
+Ed: F
+Average: 42.5
+```
+hint: Start with grade(score): check from the highest grade down, with >=.
+hint: Read count, then loop count times; split each line into name and score.
+hint: Keep a running total, and print round(total / count, 1) at the end.
+
+--- lesson py-project-guess | Project: guessing game | 10 | loops-while if
+
+>>> code | Guess the number
+Make a guessing game. The first input line is the secret number. Every next line is a guess.
+
+For each guess, print `Too low`, `Too high`, or `Correct in N guesses` and stop. N is how many guesses it took.
+```starter
+secret = int(input())
+
+```
+```solution
+secret = int(input())
+guesses = 0
+while True:
+    guess = int(input())
+    guesses += 1
+    if guess < secret:
+        print("Too low")
+    elif guess > secret:
+        print("Too high")
+    else:
+        print(f"Correct in {guesses} guesses")
+        break
+```
+```test
+in:
+42
+50
+25
+42
+out:
+Too high
+Too low
+Correct in 3 guesses
+```
+```test hidden
+in:
+7
+7
+out:
+Correct in 1 guesses
+```
+hint: while True: repeats until you break out of it.
+hint: Count each guess, and use break after printing the Correct line.
+
+card: What does break do? :: Leaves the loop straight away.

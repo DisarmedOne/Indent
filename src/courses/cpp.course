@@ -1,0 +1,917 @@
+course cpp | C++ | main.cpp
+about: Fast and close to the machine. Used for games, game engines, browsers and anything where speed matters.
+
+=== placement
+>>> predict
+```code
+#include <iostream>
+int main() {
+    int a = 9, b = 4;
+    std::cout << a / b << " " << a % b << "\n";
+}
+```
+* 2 1
+- 2.25 1
+- 2 0
+? Dividing ints drops the decimals; % gives the remainder.
+unit: basics
+
+>>> predict
+```code
+#include <iostream>
+int main() {
+    int n = 0;
+    for (int i = 0; i < 10; i += 3) n++;
+    std::cout << n << "\n";
+}
+```
+- 3
+* 4
+- 10
+? i is 0, 3, 6 and 9: four rounds.
+unit: loops
+
+>>> predict
+```code
+#include <iostream>
+void bump(int& x) { x += 5; }
+int main() {
+    int v = 1;
+    bump(v);
+    std::cout << v << "\n";
+}
+```
+- 1
+* 6
+- 5
+? int& is a reference: bump changes v itself.
+unit: functions
+
+>>> predict
+```code
+#include <iostream>
+#include <map>
+#include <string>
+int main() {
+    std::map<std::string, int> m;
+    m["b"] = 2;
+    m["a"] = 1;
+    for (auto& [k, v] : m) std::cout << k << v;
+    std::cout << "\n";
+}
+```
+* a1b2
+- b2a1
+- 12
+? A std::map keeps its keys sorted.
+unit: projects
+
+=== unit basics | First steps
+Output, variables, types, input and decisions.
+
+--- lesson cpp-hello | Hello, C++ | 5 | print strings
+
+>>> read | The shape of a C++ program
+```cpp
+#include <iostream>
+
+int main() {
+    std::cout << "Hello, world!\n";
+    return 0;
+}
+```
+
+`#include <iostream>` brings in input and output. The program starts in `main`. `std::cout` is the output, and `<<` sends things to it. `"\n"` starts a new line. Statements end with `;`.
+
+Returning 0 from main means "all went well". You may leave that line out; main returns 0 by itself.
+
+>>> predict
+```code
+#include <iostream>
+int main() {
+    std::cout << "a" << "b";
+    std::cout << "c\n" << "d\n";
+}
+```
+* abc\nd
+- a\nb\nc\nd
+- ab\nc\nd
+? Only "\n" starts a new line. Nothing else does.
+
+>>> code | Say hello
+Print exactly `Hello, world!` followed by a new line.
+```starter
+#include <iostream>
+
+int main() {
+
+}
+```
+```solution
+#include <iostream>
+
+int main() {
+    std::cout << "Hello, world!\n";
+}
+```
+```test
+out:
+Hello, world!
+```
+hint: std::cout << "Hello, world!\n";
+
+>>> fix | Fix the compile error
+This does not compile. Read the error and fix it so it prints `C++ works`.
+```starter
+#include <iostream>
+
+int main() {
+    cout << "C++ works\n";
+}
+```
+```solution
+#include <iostream>
+
+int main() {
+    std::cout << "C++ works\n";
+}
+```
+```test
+out:
+C++ works
+```
+hint: The compiler says cout was not declared. It lives in the std namespace.
+hint: Write std::cout.
+
+card: What does #include <iostream> do? :: Makes std::cout and std::cin available.
+card: How do you start a new line with std::cout? :: Send "\n" (or std::endl).
+
+--- lesson cpp-vars | Variables and types | 6 | variables types
+
+>>> read | Types
+```cpp
+int age = 12;               // whole number
+double price = 2.5;         // decimal number
+char grade = 'A';           // one character
+bool ready = true;          // true or false
+std::string name = "Sam";   // text, needs #include <string>
+auto count = 3;             // the compiler picks int
+```
+
+Mixing `int` and `double` gives a `double`. Two ints divided give an int. `const int max = 10;` can never change.
+
+`std::cout` prints a bool as 1 or 0.
+
+>>> predict
+```code
+#include <iostream>
+int main() {
+    int a = 7;
+    double b = a / 2;
+    double c = a / 2.0;
+    std::cout << b << " " << c << "\n";
+}
+```
+* 3 3.5
+- 3.5 3.5
+- 3 3
+? a / 2 is int division (3) before it is stored in b. 2.0 makes it a decimal division.
+
+>>> code | Box volume
+Make variables for a box: `width` 3, `height` 4 and `depth` 2.5 (choose the right types). Print `Volume: 30`.
+```starter
+#include <iostream>
+
+int main() {
+
+}
+```
+```solution
+#include <iostream>
+
+int main() {
+    int width = 3;
+    int height = 4;
+    double depth = 2.5;
+    std::cout << "Volume: " << width * height * depth << "\n";
+}
+```
+```test
+out:
+Volume: 30
+```
+require: double :: depth has a decimal point, so it needs to be a double.
+hint: double depth = 2.5;
+hint: std::cout << "Volume: " << width * height * depth << "\n";
+
+card: Which C++ type holds text? :: std::string (from <string>)
+card: What does const mean? :: The variable cannot be changed after it is set.
+
+--- lesson cpp-input | Input | 6 | input numbers
+
+>>> read | Reading with cin
+`std::cin >> x` reads the next value, skipping spaces and new lines:
+
+```cpp
+int a, b;
+std::cin >> a >> b;
+std::cout << a + b << "\n";
+```
+
+For a whole line, including spaces, use `std::getline(std::cin, line);`.
+
+Many programs write `using namespace std;` at the top, so they can write `cout` and `cin` without `std::`. It is handy in small programs.
+
+>>> code | Seconds
+Read a number of seconds and print it as hours, minutes and seconds: `3725` becomes `1:2:5`.
+```starter
+#include <iostream>
+using namespace std;
+
+int main() {
+    int total;
+    cin >> total;
+
+}
+```
+```solution
+#include <iostream>
+using namespace std;
+
+int main() {
+    int total;
+    cin >> total;
+    cout << total / 3600 << ":" << total % 3600 / 60 << ":" << total % 60 << "\n";
+}
+```
+```test
+in:
+3725
+out:
+1:2:5
+```
+```test hidden
+in:
+59
+out:
+0:0:59
+```
+hint: total / 3600 gives the hours. total % 3600 is what is left after the hours.
+hint: (total % 3600) / 60 gives the minutes, total % 60 the seconds.
+
+card: How do you read a whole line with spaces in C++? :: std::getline(std::cin, line);
+
+--- lesson cpp-if | Decisions | 6 | if comparison booleans
+
+>>> read | if and else
+```cpp
+int t;
+cin >> t;
+if (t > 25) {
+    cout << "Hot\n";
+} else if (t > 15) {
+    cout << "Mild\n";
+} else {
+    cout << "Cold\n";
+}
+```
+
+Compare with `==` `!=` `<` `>` `<=` `>=` and combine with `&&`, `||` and `!`. The **ternary** operator chooses between two values: `cout << (n % 2 == 0 ? "even" : "odd");`
+
+A classic bug: `if (x = 5)` stores 5 instead of comparing. Use `==`.
+
+>>> code | Grade
+Read a score from 0 to 100. Print `A` for 90 and above, `B` for 75 and above, `C` for 50 and above, otherwise `F`.
+```starter
+#include <iostream>
+using namespace std;
+
+int main() {
+    int score;
+    cin >> score;
+
+}
+```
+```solution
+#include <iostream>
+using namespace std;
+
+int main() {
+    int score;
+    cin >> score;
+    if (score >= 90) cout << "A\n";
+    else if (score >= 75) cout << "B\n";
+    else if (score >= 50) cout << "C\n";
+    else cout << "F\n";
+}
+```
+```test
+in:
+93
+out:
+A
+```
+```test
+in:
+75
+out:
+B
+```
+```test
+in:
+49
+out:
+F
+```
+```test hidden
+in:
+50
+out:
+C
+```
+hint: Check from the top grade down with else if.
+
+card: What is wrong with if (x = 5)? :: It assigns 5 to x instead of comparing. Use ==.
+
+=== unit loops | Loops, strings and vectors
+Repeat code and work with lists of values.
+
+--- lesson cpp-loops | Loops | 6 | loops-for loops-while
+
+>>> read | for and while
+```cpp
+for (int i = 0; i < 3; i++) {
+    cout << i << "\n";
+}
+
+int n = 1;
+while (n < 1000) n *= 2;
+```
+
+`break` leaves a loop and `continue` skips to the next round. A `while (cin >> x)` loop reads values until the input runs out.
+
+>>> predict
+```code
+#include <iostream>
+int main() {
+    for (int i = 1; i <= 3; i++) {
+        for (int j = 1; j <= i; j++) std::cout << j;
+        std::cout << " ";
+    }
+    std::cout << "\n";
+}
+```
+* 1 12 123
+- 1 22 333
+- 123 123 123
+? The inner loop counts up to the current i.
+
+>>> code | Sum of input
+Read whole numbers until the input ends, and print their sum and how many there were, as `sum count`.
+```starter
+#include <iostream>
+using namespace std;
+
+int main() {
+
+}
+```
+```solution
+#include <iostream>
+using namespace std;
+
+int main() {
+    long long sum = 0;
+    int count = 0, x;
+    while (cin >> x) {
+        sum += x;
+        count++;
+    }
+    cout << sum << " " << count << "\n";
+}
+```
+```test
+in:
+4 5
+6
+out:
+15 3
+```
+```test hidden
+in:
+-2
+out:
+-2 1
+```
+hint: while (cin >> x) keeps reading until there is nothing left.
+
+card: How do you read numbers until the input ends? :: while (std::cin >> x) { ... }
+
+--- lesson cpp-strings | Strings | 6 | strings methods
+
+>>> read | std::string
+```cpp
+#include <string>
+
+string s = "Hello";
+cout << s.size() << "\n";        // 5
+cout << s[0] << "\n";            // H
+s += " world";                   // join
+cout << s.substr(6, 5) << "\n";  // world
+if (s.find("lo") != string::npos) cout << "found\n";
+for (char c : s) { /* each character */ }
+```
+
+`toupper(c)` and `isdigit(c)` (from `<cctype>`) work on single characters.
+
+>>> code | Reverse
+Read a word and print it reversed.
+```starter
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string word;
+    cin >> word;
+
+}
+```
+```solution
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string word;
+    cin >> word;
+    string out;
+    for (int i = (int)word.size() - 1; i >= 0; i--) out += word[i];
+    cout << out << "\n";
+}
+```
+```test
+in:
+stressed
+out:
+desserts
+```
+```test hidden
+in:
+x
+out:
+x
+```
+hint: Loop from the last index, word.size() - 1, down to 0.
+hint: size() is unsigned, so cast it to int before subtracting.
+
+card: How do you check if a std::string contains some text? :: s.find(text) != std::string::npos
+
+--- lesson cpp-vectors | Vectors | 7 | vectors loops-for
+
+>>> read | std::vector
+A `vector` is a list that can grow. `#include <vector>`.
+
+```cpp
+vector<int> v = {4, 1, 3};
+v.push_back(7);
+cout << v.size() << " " << v[0] << "\n";   // 4 4
+for (int x : v) cout << x << " ";
+sort(v.begin(), v.end());                   // needs <algorithm>
+```
+
+Reading past the end with `v[10]` is **undefined behaviour**: the program may crash or print rubbish. `v.at(10)` checks and throws an error instead.
+
+>>> predict
+```code
+#include <iostream>
+#include <vector>
+#include <algorithm>
+int main() {
+    std::vector<int> v = {5, 2, 9, 1};
+    std::sort(v.begin(), v.end());
+    v.pop_back();
+    std::cout << v.back() << " " << v.size() << "\n";
+}
+```
+* 5 3
+- 9 3
+- 1 3
+? Sorted: 1 2 5 9. pop_back removes 9, so the last is 5.
+
+>>> code | Median
+The first number is how many numbers follow (always odd). Print the middle value after sorting.
+```starter
+#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+}
+```
+```solution
+#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    vector<int> v(n);
+    for (int& x : v) cin >> x;
+    sort(v.begin(), v.end());
+    cout << v[n / 2] << "\n";
+}
+```
+```test
+in:
+5
+9 1 7 3 5
+out:
+5
+```
+```test hidden
+in:
+1
+42
+out:
+42
+```
+hint: vector<int> v(n); makes room for n numbers. Read each with cin.
+hint: After sorting, the middle is v[n / 2].
+
+card: What is the difference between v[i] and v.at(i)? :: at(i) checks the index and throws if it is out of range; v[i] does not check.
+
+=== unit functions | Functions and memory
+Functions, references and your own types.
+
+--- lesson cpp-functions | Functions | 7 | functions parameters return
+
+>>> read | Writing functions
+```cpp
+int square(int n) {
+    return n * n;
+}
+
+int main() {
+    cout << square(5) << "\n";
+}
+```
+
+A function must be declared before it is used, so write it above `main`. The type in front is what it returns; `void` returns nothing.
+
+Functions can share a name if their parameters differ: this is **overloading**.
+
+>>> code | GCD
+Write `int gcd(int a, int b)`: the greatest common divisor. Euclid's method: while b is not 0, set a, b to b, a % b. Then a is the answer.
+```starter
+#include <iostream>
+using namespace std;
+
+int gcd(int a, int b) {
+    return 0;
+}
+
+int main() {
+    int a, b;
+    cin >> a >> b;
+    cout << gcd(a, b) << "\n";
+}
+```
+```solution
+#include <iostream>
+using namespace std;
+
+int gcd(int a, int b) {
+    while (b != 0) {
+        int r = a % b;
+        a = b;
+        b = r;
+    }
+    return a;
+}
+
+int main() {
+    int a, b;
+    cin >> a >> b;
+    cout << gcd(a, b) << "\n";
+}
+```
+```test
+in:
+48 18
+out:
+6
+```
+```test
+in:
+7 13
+out:
+1
+```
+hint: You need a temporary variable to swap: int r = a % b; a = b; b = r;
+
+card: Why are functions usually written above main? :: A function must be declared before the code that calls it.
+
+--- lesson cpp-refs | References | 7 | references parameters
+
+>>> read | Copies and references
+Normally a function gets a **copy** of each argument. Changing it does not change the original. With `&` the parameter is a **reference**: another name for the original.
+
+```cpp
+void addOne(int x)  { x++; }   // changes a copy
+void addOne2(int& x) { x++; }  // changes the original
+
+int n = 1;
+addOne(n);    // n is still 1
+addOne2(n);   // n is now 2
+```
+
+`const string& s` passes a big value without copying it, and promises not to change it.
+
+>>> predict
+```code
+#include <iostream>
+void swapA(int a, int b) { int t = a; a = b; b = t; }
+void swapB(int& a, int& b) { int t = a; a = b; b = t; }
+int main() {
+    int x = 1, y = 2;
+    swapA(x, y);
+    std::cout << x << y;
+    swapB(x, y);
+    std::cout << x << y << "\n";
+}
+```
+* 1221
+- 2121
+- 1212
+? swapA swaps copies, so nothing changes. swapB swaps the real x and y.
+
+>>> code | Min and max at once
+Write `void minMax(const vector<int>& v, int& lo, int& hi)` that puts the smallest value in lo and the largest in hi.
+```starter
+#include <iostream>
+#include <vector>
+using namespace std;
+
+void minMax(const vector<int>& v, int& lo, int& hi) {
+}
+
+int main() {
+    vector<int> v;
+    int x;
+    while (cin >> x) v.push_back(x);
+    int lo = 0, hi = 0;
+    minMax(v, lo, hi);
+    cout << lo << " " << hi << "\n";
+}
+```
+```solution
+#include <iostream>
+#include <vector>
+using namespace std;
+
+void minMax(const vector<int>& v, int& lo, int& hi) {
+    lo = hi = v[0];
+    for (int x : v) {
+        if (x < lo) lo = x;
+        if (x > hi) hi = x;
+    }
+}
+
+int main() {
+    vector<int> v;
+    int x;
+    while (cin >> x) v.push_back(x);
+    int lo = 0, hi = 0;
+    minMax(v, lo, hi);
+    cout << lo << " " << hi << "\n";
+}
+```
+```test
+in:
+4 -2 9 3
+out:
+-2 9
+```
+```test hidden
+in:
+5 6 7
+out:
+5 7
+```
+hint: Start both lo and hi at v[0], then compare every value.
+
+card: What does & mean in a parameter like int& x? :: x is a reference: changes to x change the caller's variable.
+
+--- lesson cpp-structs | Structs and classes | 8 | structs classes
+
+>>> read | Your own types
+```cpp
+struct Point {
+    double x, y;
+    double length() const {
+        return sqrt(x * x + y * y);   // needs <cmath>
+    }
+};
+
+Point p{3, 4};
+cout << p.length() << "\n";   // 5
+```
+
+A `class` is the same, except its members are **private** by default. Use `public:` for the parts other code may use. A **constructor** sets up a new object:
+
+```cpp
+class Counter {
+public:
+    Counter(int start) : count(start) {}
+    void tick() { count++; }
+    int value() const { return count; }
+private:
+    int count;
+};
+```
+
+>>> code | Rectangles
+Finish the struct `Rect` with `int area() const` and `bool contains(int px, int py) const` (true when the point is inside or on the edge). The program reads a rectangle (x, y, width, height) and then points.
+```starter
+#include <iostream>
+using namespace std;
+
+struct Rect {
+    int x, y, w, h;
+    int area() const { return 0; }
+    bool contains(int px, int py) const { return false; }
+};
+
+int main() {
+    Rect r;
+    cin >> r.x >> r.y >> r.w >> r.h;
+    cout << "area " << r.area() << "\n";
+    int px, py;
+    while (cin >> px >> py) cout << (r.contains(px, py) ? "in" : "out") << "\n";
+}
+```
+```solution
+#include <iostream>
+using namespace std;
+
+struct Rect {
+    int x, y, w, h;
+    int area() const { return w * h; }
+    bool contains(int px, int py) const {
+        return px >= x && px <= x + w && py >= y && py <= y + h;
+    }
+};
+
+int main() {
+    Rect r;
+    cin >> r.x >> r.y >> r.w >> r.h;
+    cout << "area " << r.area() << "\n";
+    int px, py;
+    while (cin >> px >> py) cout << (r.contains(px, py) ? "in" : "out") << "\n";
+}
+```
+```test
+in:
+0 0 10 5
+3 3
+11 2
+10 5
+out:
+area 50
+in
+out
+in
+```
+hint: The point is inside when px is between x and x + w, and py between y and y + h.
+
+card: What is the difference between struct and class in C++? :: Members of a struct are public by default; members of a class are private.
+
+=== unit projects | Projects
+Bigger programs using the standard library.
+
+--- lesson cpp-maps | Maps | 8 | maps
+
+>>> read | std::map
+A `map` stores key-value pairs, sorted by key. `#include <map>`.
+
+```cpp
+map<string, int> ages;
+ages["ann"] = 30;
+ages["bo"]++;            // a missing key starts at 0
+if (ages.count("cy")) { /* ... */ }
+for (const auto& [name, age] : ages) {
+    cout << name << " " << age << "\n";
+}
+```
+
+`unordered_map` is faster but does not keep the keys in order.
+
+>>> code | Word lengths
+Read words until the input ends. Print, for each word length that appears, how many words have that length, from shortest to longest, as `length: count`.
+```starter
+#include <iostream>
+#include <map>
+#include <string>
+using namespace std;
+
+int main() {
+
+}
+```
+```solution
+#include <iostream>
+#include <map>
+#include <string>
+using namespace std;
+
+int main() {
+    map<int, int> counts;
+    string w;
+    while (cin >> w) counts[(int)w.size()]++;
+    for (const auto& [len, n] : counts) cout << len << ": " << n << "\n";
+}
+```
+```test
+in:
+the cat sat on a big mat
+out:
+1: 1
+2: 1
+3: 5
+```
+hint: A map<int, int> from length to count. counts[w.size()]++ counts a word.
+
+--- lesson cpp-project-bank | Project: bank queue | 10 | classes vectors maps
+
+>>> code | Accounts
+Run a tiny bank. The first number is how many commands follow:
+
+- `open <name>`: open an account with 0
+- `in <name> <n>`: deposit
+- `out <name> <n>`: withdraw, or print `refused` if the balance is too low
+- `show`: print every account alphabetically as `name n`
+```starter
+#include <iostream>
+#include <map>
+#include <string>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+}
+```
+```solution
+#include <iostream>
+#include <map>
+#include <string>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    map<string, long long> bank;
+    for (int i = 0; i < n; i++) {
+        string cmd, name;
+        cin >> cmd;
+        if (cmd == "show") {
+            for (const auto& [who, money] : bank) cout << who << " " << money << "\n";
+            continue;
+        }
+        cin >> name;
+        if (cmd == "open") {
+            bank[name] = 0;
+        } else {
+            long long amount;
+            cin >> amount;
+            if (cmd == "in") bank[name] += amount;
+            else if (bank[name] < amount) cout << "refused\n";
+            else bank[name] -= amount;
+        }
+    }
+}
+```
+```test
+in:
+6
+open zed
+open amy
+in amy 50
+out amy 80
+out amy 20
+show
+out:
+refused
+amy 30
+zed 0
+```
+hint: A map<string, long long> keeps the accounts sorted by name.
+hint: Read the command first. show has no name; the others do.

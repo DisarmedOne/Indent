@@ -1,0 +1,5 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+# The preview page allows its inline script by a hash, so neither file may have its line endings changed.
+src/renderer/preview.html -text
+src/renderer/preview.js -text

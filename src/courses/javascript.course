@@ -1,0 +1,1017 @@
+course javascript | JavaScript | main.js
+about: The language of the web. Every browser runs it, and it powers websites, apps and servers.
+
+=== placement
+>>> predict
+```code
+let a = "3";
+let b = 4;
+console.log(a + b);
+```
+* 34
+- 7
+- 3 4
+? With a string on one side, + joins text instead of adding.
+unit: basics
+
+>>> predict
+```code
+let n = 0;
+for (let i = 0; i < 5; i++) {
+  n += i;
+}
+console.log(n);
+```
+- 15
+* 10
+- 5
+? i goes 0, 1, 2, 3, 4, and their total is 10.
+unit: loops
+
+>>> predict
+```code
+const nums = [5, 8, 1];
+console.log(nums.length, nums.indexOf(8));
+```
+* 3 1
+- 3 2
+- 2 1
+? The array has three items, and 8 is at position 1.
+unit: loops
+
+>>> predict
+```code
+const square = (x) => x * x;
+console.log([1, 2, 3].map(square).join(","));
+```
+- 1,2,3
+* 1,4,9
+- 14
+? map runs square on each item and gives a new array.
+unit: functions
+
+>>> predict
+```code
+const user = { name: "Ana", tags: ["a", "b"] };
+const { name, tags } = user;
+console.log(`${name}:${tags.length}`);
+```
+* Ana:2
+- name:2
+- Ana:ab
+? Destructuring takes name and tags out of the object.
+unit: objects
+
+=== unit basics | First steps
+Output, variables, input, numbers and decisions.
+
+--- lesson js-hello | Hello, JavaScript | 4 | print strings
+
+>>> read | Your first line
+`console.log` shows a value in the output. Text goes in quotes.
+
+```js
+console.log("Hello, world!");
+```
+
+Each statement ends with a semicolon `;`. JavaScript can usually guess where it belongs, but writing it is clearer.
+
+Text is called a **string**. You can use `"double"`, `'single'` or `` `backtick` `` quotes.
+
+>>> predict
+```code
+console.log("One");
+console.log("Two", "Three");
+```
+* One\nTwo Three
+- One\nTwo\nThree
+- One Two Three
+? Each console.log starts a new line. Several values in one console.log are separated by a space.
+
+>>> code | Say hello
+Print exactly `Hello, world!`
+```starter
+// Write your code below
+
+```
+```solution
+console.log("Hello, world!");
+```
+```test
+out:
+Hello, world!
+```
+hint: console.log("...") with the text between the quotes.
+
+>>> code | A small poem
+Print these three lines:
+
+```
+Roses are red,
+code can be blue,
+this line was printed by you.
+```
+```starter
+console.log("Roses are red,");
+
+```
+```solution
+console.log("Roses are red,");
+console.log("code can be blue,");
+console.log("this line was printed by you.");
+```
+```test
+out:
+Roses are red,
+code can be blue,
+this line was printed by you.
+```
+hint: One console.log for each line.
+
+card: What does console.log do? :: It prints a value to the output.
+card: Which quotes can you use for strings in JavaScript? :: Double "…", single '…' or backticks `…`.
+
+--- lesson js-vars | Variables | 5 | variables strings
+
+>>> read | let and const
+Store values in **variables**. Use `const` for a value that will not change, and `let` for one that will.
+
+```js
+const name = "Sam";
+let score = 10;
+score = score + 5;
+console.log(name, score);
+```
+
+Changing a `const` gives an error. That is useful: it stops you changing something by accident.
+
+**Template strings** use backticks and put values inside `${ }`:
+
+```js
+console.log(`${name} has ${score} points.`);
+```
+
+>>> predict
+```code
+let x = 5;
+x = x * 2;
+x = x - 3;
+console.log(`x is ${x}`);
+```
+- x is 5
+* x is 7
+- x is ${x}
+? x becomes 10, then 7. The template string puts the value in.
+
+>>> code | Introduce yourself
+Create a `const` called `city` with the text `Lisbon` and a `let` called `days` with the number `4`. Add 1 to `days`, then print `5 days in Lisbon` using a template string.
+```starter
+const city =
+let days =
+
+```
+```solution
+const city = "Lisbon";
+let days = 4;
+days = days + 1;
+console.log(`${days} days in ${city}`);
+```
+```test
+out:
+5 days in Lisbon
+```
+require: \$\{city\} :: Put city in a template string: ${city}
+require: \$\{days\} :: Put days in a template string: ${days}
+hint: Template strings use backticks: `${days} days in ${city}`
+hint: days = days + 1 (or days++) before printing.
+
+>>> fix | Can't change a const
+This program crashes. Fix it so it prints `3`.
+```starter
+const lives = 2;
+lives = lives + 1;
+console.log(lives);
+```
+```solution
+let lives = 2;
+lives = lives + 1;
+console.log(lives);
+```
+```test
+out:
+3
+```
+hint: Read the error: "Assignment to constant variable". The value of lives changes, so it should not be const.
+
+card: When do you use const instead of let? :: When the variable will never be given a new value.
+card: How do you put a variable inside a template string? :: `Hello ${name}` with backticks.
+
+--- lesson js-input | Input and numbers | 6 | input numbers math
+
+>>> read | Asking for input
+In Indent, `prompt()` reads the next line from the **Input** box, like a browser would ask the user.
+
+`prompt()` gives you a string. Turn it into a number with `Number(...)`:
+
+```js
+const age = Number(prompt());
+console.log(age + 1);
+```
+
+Arithmetic: `+ - * /`, `%` for the remainder and `**` for powers. `Math.floor(x)` rounds down, `Math.round(x)` rounds to the nearest whole number, `Math.max(a, b)` gives the larger.
+
+>>> predict
+```code
+console.log(17 % 5, Math.floor(17 / 5), 2 ** 4);
+```
+* 2 3 16
+- 3 2 16
+- 2 3.4 8
+? 17 / 5 is 3.4, floor makes 3, the remainder is 2, and 2 ** 4 is 16.
+
+>>> code | Minutes to hours
+Read a number of minutes and print it as hours and minutes, like `135` becomes `2h 15m`.
+```starter
+const minutes = Number(prompt());
+
+```
+```solution
+const minutes = Number(prompt());
+const hours = Math.floor(minutes / 60);
+console.log(`${hours}h ${minutes % 60}m`);
+```
+```test
+in:
+135
+out:
+2h 15m
+```
+```test hidden
+in:
+59
+out:
+0h 59m
+```
+```test hidden
+in:
+120
+out:
+2h 0m
+```
+hint: Math.floor(minutes / 60) gives the whole hours.
+hint: minutes % 60 gives what is left over.
+
+>>> fix | Add two numbers
+This should add two numbers typed on two lines, but it prints `23` for 2 and 3. Fix it.
+```starter
+const a = prompt();
+const b = prompt();
+console.log(a + b);
+```
+```solution
+const a = Number(prompt());
+const b = Number(prompt());
+console.log(a + b);
+```
+```test
+in:
+2
+3
+out:
+5
+```
+```test
+in:
+10
+-4
+out:
+6
+```
+hint: prompt() gives text, and + glues text together. Convert with Number().
+
+card: What does prompt() give you? :: A string (or null when there is no input left).
+card: How do you turn "42" into the number 42? :: Number("42")
+
+--- lesson js-if | Making decisions | 6 | if comparison booleans
+
+>>> read | if and else
+```js
+const temp = Number(prompt());
+if (temp > 25) {
+  console.log("Hot");
+} else if (temp > 15) {
+  console.log("Mild");
+} else {
+  console.log("Cold");
+}
+```
+
+The condition goes in round brackets and the code in curly braces. Compare with `===` (equal) and `!==` (not equal); these also check the type, so `"5" === 5` is false. Combine with `&&` (and), `||` (or) and `!` (not).
+
+>>> predict
+```code
+const age = 15;
+const member = true;
+if (age >= 18 || member) {
+  console.log("in");
+} else {
+  console.log("out");
+}
+```
+* in
+- out
+- in\nout
+? || needs only one side to be true. member is true.
+
+>>> code | Leap year
+Read a year and print `leap` or `not leap`.
+
+A year is a leap year if it divides by 4, except years dividing by 100, unless they also divide by 400.
+```starter
+const year = Number(prompt());
+
+```
+```solution
+const year = Number(prompt());
+if ((year % 4 === 0 && year % 100 !== 0) || year % 400 === 0) {
+  console.log("leap");
+} else {
+  console.log("not leap");
+}
+```
+```test
+in:
+2024
+out:
+leap
+```
+```test
+in:
+1900
+out:
+not leap
+```
+```test
+in:
+2000
+out:
+leap
+```
+```test hidden
+in:
+2023
+out:
+not leap
+```
+hint: "Divides by 4" is year % 4 === 0.
+hint: (divides by 4 and not by 100) or divides by 400.
+
+card: What is the difference between == and === in JavaScript? :: === also checks the type, so "5" === 5 is false. Prefer ===.
+card: What do && and || mean? :: && is "and" (both true); || is "or" (at least one true).
+
+=== unit loops | Loops and arrays
+Repeat code and keep lists of values in arrays.
+
+--- lesson js-loops | Loops | 6 | loops-for loops-while
+
+>>> read | for and while
+A `for` loop has three parts: a start, a condition, and a step.
+
+```js
+for (let i = 1; i <= 3; i++) {
+  console.log(i);
+}
+```
+
+`i++` adds one to i. A `while` loop repeats while a condition is true:
+
+```js
+let n = 100;
+while (n > 1) {
+  n = n / 2;
+}
+```
+
+`break` leaves a loop early. `continue` skips to the next round.
+
+>>> predict
+```code
+let out = "";
+for (let i = 0; i < 6; i++) {
+  if (i === 2) continue;
+  if (i === 4) break;
+  out += i;
+}
+console.log(out);
+```
+- 0123
+* 013
+- 01
+? 2 is skipped by continue, and the loop stops at 4 before adding it.
+
+>>> code | FizzBuzz
+Read a number n. Print the numbers 1 to n, but print `Fizz` instead of multiples of 3, `Buzz` instead of multiples of 5, and `FizzBuzz` for multiples of both.
+```starter
+const n = Number(prompt());
+
+```
+```solution
+const n = Number(prompt());
+for (let i = 1; i <= n; i++) {
+  if (i % 15 === 0) console.log("FizzBuzz");
+  else if (i % 3 === 0) console.log("Fizz");
+  else if (i % 5 === 0) console.log("Buzz");
+  else console.log(i);
+}
+```
+```test
+in:
+15
+out:
+1
+2
+Fizz
+4
+Buzz
+Fizz
+7
+8
+Fizz
+Buzz
+11
+Fizz
+13
+14
+FizzBuzz
+```
+```test hidden
+in:
+3
+out:
+1
+2
+Fizz
+```
+hint: Check "both" first: i % 15 === 0. Otherwise a multiple of 15 would stop at Fizz.
+
+>>> code | Digit sum
+Read a whole number and print the sum of its digits, using a while loop. For `4096`, print `19`.
+```starter
+let n = Number(prompt());
+let sum = 0;
+
+```
+```solution
+let n = Number(prompt());
+let sum = 0;
+while (n > 0) {
+  sum += n % 10;
+  n = Math.floor(n / 10);
+}
+console.log(sum);
+```
+```test
+in:
+4096
+out:
+19
+```
+```test hidden
+in:
+7
+out:
+7
+```
+require: \bwhile\b :: Use a while loop.
+hint: n % 10 is the last digit. Math.floor(n / 10) removes it.
+
+card: What are the three parts of a for loop? :: Start (let i = 0), condition (i < n) and step (i++).
+card: What does continue do in a loop? :: Skips the rest of this round and goes to the next one.
+
+--- lesson js-arrays | Arrays | 7 | arrays loops-for
+
+>>> read | Lists of values
+An **array** holds values in order: `const list = [4, 7, 1];`
+
+```js
+list.push(9);              // add to the end
+console.log(list[0]);      // 4
+console.log(list.length);  // 4
+for (const x of list) {
+  console.log(x);
+}
+console.log(list.join(", "));
+```
+
+`list.includes(7)` checks for a value. `list.indexOf(7)` gives its position, or -1. To read numbers on one line: `prompt().split(" ").map(Number)`.
+
+>>> predict
+```code
+const a = [3, 1, 2];
+a.push(a[0] + a[2]);
+console.log(a.join("-"), a.length);
+```
+* 3-1-2-5 4
+- 3-1-2-5 3
+- 3-1-2-4 4
+? a[0] + a[2] is 3 + 2. Pushing it makes four items.
+
+>>> code | Largest number
+Read numbers on one line, separated by spaces. Print the largest. Use a loop, not `Math.max`.
+```starter
+const nums = prompt().split(" ").map(Number);
+
+```
+```solution
+const nums = prompt().split(" ").map(Number);
+let best = nums[0];
+for (const n of nums) {
+  if (n > best) best = n;
+}
+console.log(best);
+```
+```test
+in:
+4 19 7
+out:
+19
+```
+```test
+in:
+-5 -2 -9
+out:
+-2
+```
+forbid: Math\.max :: Try it with a loop instead of Math.max.
+hint: Start with best = nums[0], then compare every number with best.
+hint: Don't start best at 0: with all-negative numbers, 0 would win.
+
+>>> code | Reverse the words
+Read a sentence and print its words in reverse order.
+```starter
+const words = prompt().split(" ");
+
+```
+```solution
+const words = prompt().split(" ");
+const out = [];
+for (let i = words.length - 1; i >= 0; i--) {
+  out.push(words[i]);
+}
+console.log(out.join(" "));
+```
+```test
+in:
+code is fun
+out:
+fun is code
+```
+hint: Loop from the last index (words.length - 1) down to 0.
+hint: Arrays also have .reverse(), which works too.
+
+card: How do you add an item to the end of an array? :: array.push(item)
+card: What does join do? :: Turns an array into one string, with the given text between items.
+
+--- lesson js-strings | Working with text | 6 | strings methods
+
+>>> read | String methods
+```js
+const s = "Hello World";
+console.log(s.length);          // 11
+console.log(s.toUpperCase());   // HELLO WORLD
+console.log(s[0], s.at(-1));    // H d
+console.log(s.slice(0, 5));     // Hello
+console.log(s.includes("World")); // true
+console.log(s.split(" "));      // an array of the words
+console.log(s.replaceAll("l", "L"));
+```
+
+Strings never change. Methods give you a new string.
+
+>>> predict
+```code
+const s = "javascript";
+console.log(s.slice(4).toUpperCase(), s.indexOf("a"));
+```
+* SCRIPT 1
+- SCRIPT 3
+- JAVA 1
+? slice(4) starts at position 4: "script". The first "a" is at position 1.
+
+>>> code | Title case
+Read a sentence in lowercase and print it with the first letter of every word in capitals.
+```starter
+const words = prompt().split(" ");
+
+```
+```solution
+const words = prompt().split(" ");
+const done = words.map((w) => w[0].toUpperCase() + w.slice(1));
+console.log(done.join(" "));
+```
+```test
+in:
+the quick brown fox
+out:
+The Quick Brown Fox
+```
+```test hidden
+in:
+a
+out:
+A
+```
+hint: For one word: w[0].toUpperCase() + w.slice(1).
+hint: Do it for every word, then join them with a space.
+
+card: Do string methods change the original string? :: No. Strings cannot change; methods return a new string.
+
+=== unit functions | Functions and objects
+Write reusable functions and group data in objects.
+
+--- lesson js-functions | Functions | 7 | functions parameters return
+
+>>> read | Writing functions
+```js
+function area(w, h) {
+  return w * h;
+}
+const double = (x) => x * 2;   // an arrow function
+console.log(area(3, 4), double(5));
+```
+
+Functions take **parameters** and `return` a value. Arrow functions are a short way to write small functions. A parameter can have a default: `function greet(name = "friend")`.
+
+>>> predict
+```code
+function greet(name = "friend") {
+  return "Hi " + name;
+}
+console.log(greet(), greet("Lu"));
+```
+* Hi friend Hi Lu
+- Hi undefined Hi Lu
+- Hi friend
+? Without an argument, the default "friend" is used.
+
+>>> code | Celsius to Fahrenheit
+Write `toF(c)` that returns `c * 9 / 5 + 32`. The rest of the program is done.
+```starter
+function toF(c) {
+
+}
+
+const c = Number(prompt());
+console.log(toF(c));
+```
+```solution
+function toF(c) {
+  return c * 9 / 5 + 32;
+}
+
+const c = Number(prompt());
+console.log(toF(c));
+```
+```test
+in:
+100
+out:
+212
+```
+```test
+in:
+-40
+out:
+-40
+```
+hint: Without return, a function gives back undefined.
+
+>>> code | Count matches
+Write `countIf(list, test)` that returns how many items in `list` make the function `test` return true. The program uses it to count the even numbers.
+```starter
+function countIf(list, test) {
+
+}
+
+const nums = prompt().split(" ").map(Number);
+console.log(countIf(nums, (n) => n % 2 === 0));
+```
+```solution
+function countIf(list, test) {
+  let count = 0;
+  for (const item of list) {
+    if (test(item)) count++;
+  }
+  return count;
+}
+
+const nums = prompt().split(" ").map(Number);
+console.log(countIf(nums, (n) => n % 2 === 0));
+```
+```test
+in:
+1 2 3 4 6
+out:
+3
+```
+```test hidden
+in:
+1 3 5
+out:
+0
+```
+hint: test is a function: call it as test(item).
+hint: Count in a loop and return the count at the end.
+
+card: What does a function return without a return statement? :: undefined
+card: Write an arrow function that adds one. :: const addOne = (x) => x + 1;
+
+--- lesson js-objects | Objects | 7 | objects json
+
+>>> read | Grouping data
+An **object** groups named values, called **properties**.
+
+```js
+const book = { title: "Dune", pages: 412 };
+console.log(book.title);
+book.pages += 10;
+book.read = true;              // add a property
+for (const key in book) {
+  console.log(key, book[key]);
+}
+```
+
+Arrays of objects are everywhere: `const books = [{ title: "Dune" }, { title: "Emma" }];`
+
+`JSON.stringify(book)` turns an object into text, and `JSON.parse(text)` turns it back.
+
+>>> predict
+```code
+const p = { x: 1, y: 2 };
+const q = p;
+q.x = 9;
+console.log(p.x);
+```
+- 1
+* 9
+- undefined
+? q and p are the same object, not a copy. Changing q.x changes p.x.
+
+>>> code | Shopping total
+The input is a JSON list of items, each with a `price` and `qty`. Print the total price.
+```starter
+const items = JSON.parse(prompt());
+
+```
+```solution
+const items = JSON.parse(prompt());
+let total = 0;
+for (const item of items) {
+  total += item.price * item.qty;
+}
+console.log(total);
+```
+```test
+in:
+[{"price": 2, "qty": 3}, {"price": 5, "qty": 1}]
+out:
+11
+```
+```test hidden
+in:
+[]
+out:
+0
+```
+hint: Loop over items, and add item.price * item.qty each time.
+
+card: How do you turn an object into JSON text? :: JSON.stringify(obj)
+card: Does const q = p copy an object? :: No. Both names point to the same object.
+
+--- lesson js-array-methods | map, filter, reduce | 8 | array-methods callbacks
+
+>>> read | Working with whole arrays
+Instead of writing loops, you can pass a function to an array method:
+
+```js
+const nums = [1, 2, 3, 4];
+const doubled = nums.map((n) => n * 2);         // [2, 4, 6, 8]
+const evens = nums.filter((n) => n % 2 === 0);  // [2, 4]
+const total = nums.reduce((sum, n) => sum + n, 0); // 10
+const sorted = [...nums].sort((a, b) => b - a); // [4, 3, 2, 1]
+```
+
+`find` gives the first match, `some` checks if any match, and `every` checks if all do.
+
+>>> predict
+```code
+const words = ["sun", "moon", "sky"];
+console.log(words.filter((w) => w.length === 3).map((w) => w.toUpperCase()).join(" "));
+```
+* SUN SKY
+- SUN MOON SKY
+- sun sky
+? filter keeps the three-letter words, then map turns them into capitals.
+
+>>> code | Passing students
+The input is JSON: a list of students with `name` and `score`. Print the names of everyone with 50 or more, in alphabetical order, separated by commas.
+```starter
+const students = JSON.parse(prompt());
+
+```
+```solution
+const students = JSON.parse(prompt());
+const passed = students.filter((s) => s.score >= 50).map((s) => s.name).sort();
+console.log(passed.join(","));
+```
+```test
+in:
+[{"name": "Zoe", "score": 80}, {"name": "Al", "score": 40}, {"name": "Bea", "score": 50}]
+out:
+Bea,Zoe
+```
+require: \.filter\( :: Use filter to keep the students who passed.
+hint: filter keeps the right students, map turns each into a name.
+hint: Then .sort() and .join(",").
+
+card: What does filter return? :: A new array with only the items the function returned true for.
+card: What is reduce for? :: Combining all items into one value, such as a total.
+
+=== unit objects | Bigger programs
+Classes, and complete little programs.
+
+--- lesson js-classes | Classes | 8 | classes objects
+
+>>> read | Your own types
+```js
+class Counter {
+  constructor(start = 0) {
+    this.count = start;
+  }
+  tick() {
+    this.count++;
+    return this.count;
+  }
+}
+const c = new Counter(5);
+c.tick();
+console.log(c.count); // 6
+```
+
+`constructor` runs when you use `new`. `this` is the object itself.
+
+>>> predict
+```code
+class Box {
+  constructor(items) { this.items = items; }
+  get size() { return this.items.length; }
+}
+const b = new Box(["a"]);
+b.items.push("b");
+console.log(b.size);
+```
+- 1
+* 2
+- undefined
+? size is a getter: it is read like a property, and counts the items at that moment.
+
+>>> code | Stack
+Finish the `Stack` class: `push(x)` adds to the top, `pop()` removes and returns the top item, and `peek()` returns it without removing. The program runs commands from the input.
+```starter
+class Stack {
+  constructor() {
+    this.items = [];
+  }
+  push(x) {}
+  pop() {}
+  peek() {}
+}
+
+const s = new Stack();
+const n = Number(prompt());
+for (let i = 0; i < n; i++) {
+  const [cmd, value] = prompt().split(" ");
+  if (cmd === "push") s.push(value);
+  if (cmd === "pop") console.log(s.pop());
+  if (cmd === "peek") console.log(s.peek());
+}
+```
+```solution
+class Stack {
+  constructor() {
+    this.items = [];
+  }
+  push(x) {
+    this.items.push(x);
+  }
+  pop() {
+    return this.items.pop();
+  }
+  peek() {
+    return this.items[this.items.length - 1];
+  }
+}
+
+const s = new Stack();
+const n = Number(prompt());
+for (let i = 0; i < n; i++) {
+  const [cmd, value] = prompt().split(" ");
+  if (cmd === "push") s.push(value);
+  if (cmd === "pop") console.log(s.pop());
+  if (cmd === "peek") console.log(s.peek());
+}
+```
+```test
+in:
+5
+push a
+push b
+peek
+pop
+pop
+out:
+b
+b
+a
+```
+hint: Use this.items: arrays already have push and pop.
+hint: peek returns the last item: this.items[this.items.length - 1].
+
+card: What does new do? :: Makes a new object from a class and runs its constructor.
+
+--- lesson js-project-words | Project: word frequency | 10 | objects array-methods
+
+>>> code | Top words
+Read a line of text. Print the 3 most common words (ignoring capitals) as `word: count`, most common first. Words with the same count go in alphabetical order.
+```starter
+const words = prompt().toLowerCase().split(" ");
+
+```
+```solution
+const words = prompt().toLowerCase().split(" ");
+const counts = {};
+for (const w of words) counts[w] = (counts[w] || 0) + 1;
+const top = Object.entries(counts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 3);
+for (const [w, n] of top) console.log(`${w}: ${n}`);
+```
+```test
+in:
+the cat saw The dog and the cat ran
+out:
+the: 3
+cat: 2
+and: 1
+```
+```test hidden
+in:
+b a
+out:
+a: 1
+b: 1
+```
+hint: Count words in an object: counts[w] = (counts[w] || 0) + 1.
+hint: Object.entries(counts) gives [word, count] pairs you can sort.
+hint: Sort by count (b[1] - a[1]), then by word with a[0].localeCompare(b[0]).
+
+--- lesson js-project-todo | Project: to-do list | 10 | classes arrays
+
+>>> code | To-do list
+Build a small to-do list. Each input line is a command:
+
+- `add <text>` adds a task
+- `done <number>` marks that task as done (numbers start at 1)
+- `list` prints every task as `1. [x] text` or `1. [ ] text`
+
+The first line says how many commands follow.
+```starter
+const todos = [];
+const n = Number(prompt());
+
+```
+```solution
+const todos = [];
+const n = Number(prompt());
+for (let i = 0; i < n; i++) {
+  const line = prompt();
+  const space = line.indexOf(" ");
+  const cmd = space < 0 ? line : line.slice(0, space);
+  const rest = space < 0 ? "" : line.slice(space + 1);
+  if (cmd === "add") todos.push({ text: rest, done: false });
+  if (cmd === "done") todos[Number(rest) - 1].done = true;
+  if (cmd === "list") todos.forEach((t, j) => console.log(`${j + 1}. [${t.done ? "x" : " "}] ${t.text}`));
+}
+```
+```test
+in:
+4
+add buy milk
+add learn loops
+done 2
+list
+out:
+1. [ ] buy milk
+2. [x] learn loops
+```
+hint: Split each line at the first space: the command, then the rest.
+hint: Store tasks as objects: { text, done }.
+hint: Use a ternary for the box: t.done ? "x" : " "

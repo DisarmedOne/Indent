@@ -1,0 +1,483 @@
+course web | HTML & CSS | index.html
+about: Build real web pages. HTML gives a page its structure, and CSS makes it look the way you want.
+
+=== unit html | HTML basics
+Headings, paragraphs, links, images and lists: the building blocks of every page.
+
+--- lesson web-first-page | Your first page | 5 | html html-text
+
+>>> read | Tags
+A web page is written in **HTML**. HTML wraps content in **tags**: an opening tag like `<h1>`, the content, and a closing tag with a slash like `</h1>`.
+
+```html
+<h1>My first page</h1>
+<p>This is a paragraph.</p>
+```
+
+`<h1>` is the main heading; `<h2>` to `<h6>` are smaller headings. `<p>` is a paragraph. The preview on the right shows your page as a browser would.
+
+>>> predict
+Which tag makes the biggest heading?
+```code
+<h1>?</h1>  <h3>?</h3>  <h6>?</h6>
+```
+* h1
+- h3
+- h6
+? h1 is the top-level heading. The numbers go down in importance.
+
+>>> code | A heading and a paragraph
+Make a page with an `h1` that says `Hello, web` and a paragraph below it with any text.
+```starter
+<!-- Write your HTML here -->
+
+```
+```solution
+<h1>Hello, web</h1>
+<p>I am building my first web page.</p>
+```
+```check
+h1 :: text=Hello, web :: Add an h1 with the text Hello, web.
+p :: exists :: Add a paragraph with <p> ... </p>.
+```
+hint: <h1>Hello, web</h1>
+hint: A paragraph is written <p>your text</p>.
+
+>>> code | Structure
+Give the page a main heading `Recipes`, then two `h2` headings, `Soup` and `Bread`, each followed by one paragraph.
+```starter
+<h1>Recipes</h1>
+
+```
+```solution
+<h1>Recipes</h1>
+<h2>Soup</h2>
+<p>Warm and simple.</p>
+<h2>Bread</h2>
+<p>Takes a whole morning.</p>
+```
+```check
+h1 :: text=Recipes :: Keep the h1 Recipes.
+h2 :: count=2 :: Add two h2 headings.
+h2:first-of-type :: text=Soup :: The first h2 should say Soup.
+p :: count=2 :: Add a paragraph after each h2.
+```
+hint: Write an h2, then a p, and do that twice.
+
+card: What does <p> mean in HTML? :: A paragraph of text.
+card: Which heading tag is the most important? :: <h1>
+
+--- lesson web-links | Links and images | 6 | html-links
+
+>>> read | Attributes
+Some tags need extra information, given as **attributes** inside the opening tag:
+
+```html
+<a href="https://example.com">Visit Example</a>
+<img src="cat.jpg" alt="A sleeping cat">
+```
+
+`a` makes a link, and `href` says where it goes. `img` shows a picture: `src` is the file, and `alt` describes it for people who cannot see it. `img` has no closing tag.
+
+`<strong>` makes text important (bold) and `<em>` adds emphasis (italic).
+
+>>> code | A link
+Add a link with the text `Steelfable` that goes to `https://steelfable.com`.
+```starter
+<h1>Links</h1>
+
+```
+```solution
+<h1>Links</h1>
+<a href="https://steelfable.com">Steelfable</a>
+```
+```check
+a :: exists :: Add a link with <a>.
+a :: attr:href=https://steelfable.com :: Set href="https://steelfable.com" on the link.
+a :: text=Steelfable :: The link text should be Steelfable.
+```
+hint: <a href="https://steelfable.com">Steelfable</a>
+
+>>> code | An image with a description
+Add an image with `src` set to `logo.png` and an `alt` text that says `Our logo`. The picture file does not exist, so the preview shows the alt text instead: that is what alt is for.
+```starter
+<h1>About us</h1>
+
+```
+```solution
+<h1>About us</h1>
+<img src="logo.png" alt="Our logo">
+```
+```check
+img :: attr:src=logo.png :: Give the img src="logo.png".
+img :: attr:alt=Our logo :: Give the img alt="Our logo".
+```
+hint: <img src="logo.png" alt="Our logo">
+
+card: What does the alt attribute of an image do? :: Describes the image for screen readers, and shows when it cannot load.
+card: Which attribute sets where a link goes? :: href
+
+--- lesson web-lists | Lists and tables | 6 | html-lists
+
+>>> read | Lists
+```html
+<ul>
+  <li>Milk</li>
+  <li>Eggs</li>
+</ul>
+<ol>
+  <li>Preheat the oven</li>
+  <li>Mix</li>
+</ol>
+```
+
+`ul` is a list with bullets, `ol` a numbered list, and each item is an `li`. Tags can sit inside other tags: this is called **nesting**. Close the inner tag before the outer one.
+
+A table uses `table`, rows `tr`, header cells `th` and cells `td`.
+
+>>> code | Shopping list
+Make an unordered list with three items: `Apples`, `Bread` and `Cheese`.
+```starter
+<h2>Shopping</h2>
+
+```
+```solution
+<h2>Shopping</h2>
+<ul>
+  <li>Apples</li>
+  <li>Bread</li>
+  <li>Cheese</li>
+</ul>
+```
+```check
+ul :: exists :: Use <ul> for a list with bullets.
+ul > li :: count=3 :: Put three <li> items inside the ul.
+ul > li:last-child :: text=Cheese :: The last item should be Cheese.
+```
+hint: <ul> on the outside, an <li> for each item.
+
+>>> code | A small table
+Make a table with a header row `Name` and `Score`, and two rows below it with any names and scores.
+```starter
+<table>
+
+</table>
+```
+```solution
+<table>
+  <tr><th>Name</th><th>Score</th></tr>
+  <tr><td>Ann</td><td>9</td></tr>
+  <tr><td>Bo</td><td>7</td></tr>
+</table>
+```
+```check
+th :: count=2 :: The header row needs two th cells: Name and Score.
+th:first-child :: text=Name :: The first header cell should be Name.
+tr :: count=3 :: Make three rows with tr: one header and two with data.
+td :: count=4 :: Each data row needs two td cells.
+```
+hint: Each row is a <tr>. Header cells are <th>, data cells <td>.
+
+card: What is the difference between ul and ol? :: ul is a bulleted list; ol is numbered.
+
+--- lesson web-forms | Forms | 6 | html-forms
+
+>>> read | Asking for input
+```html
+<form>
+  <label for="name">Your name</label>
+  <input id="name" type="text">
+  <label for="mail">Email</label>
+  <input id="mail" type="email">
+  <button>Send</button>
+</form>
+```
+
+`input` makes a field; `type` picks what kind: `text`, `email`, `number`, `checkbox`, `password`. A `label` with `for` matching the input's `id` says what the field is for, and lets people click the label to focus the field.
+
+>>> code | Sign-up form
+Make a form with a labelled text field with id `user`, a labelled password field with id `pass`, and a button.
+```starter
+<form>
+
+</form>
+```
+```solution
+<form>
+  <label for="user">Username</label>
+  <input id="user" type="text">
+  <label for="pass">Password</label>
+  <input id="pass" type="password">
+  <button>Sign up</button>
+</form>
+```
+```check
+form input#user :: exists :: Add an input with id="user".
+form input#pass :: attr:type=password :: Give the input with id="pass" type="password".
+label[for=user] :: exists :: Add a label with for="user".
+label[for=pass] :: exists :: Add a label with for="pass".
+form button :: exists :: Add a button.
+```
+hint: A label's for must match the input's id.
+hint: <input id="pass" type="password">
+
+card: How do you connect a label to an input? :: Give the label for="x" and the input id="x".
+
+=== unit css | CSS styling
+Colours, fonts, spacing and layout.
+
+--- lesson web-css-intro | Your first CSS | 6 | css selectors colors
+
+>>> read | Rules
+**CSS** says how things look. A rule has a **selector** (what it applies to) and **declarations** (property and value):
+
+```css
+h1 {
+  color: navy;
+  font-size: 40px;
+}
+p {
+  color: gray;
+}
+```
+
+In these lessons you write the CSS, and the page it styles is already there. Colours can be names (`red`), hex codes (`#ff0000`) or `rgb(255, 0, 0)`.
+
+>>> code | Colour the heading
+Make the `h1` red and the paragraphs `blue`.
+```html
+<h1>Styled</h1>
+<p>One paragraph.</p>
+<p>Another one.</p>
+```
+```starter
+h1 {
+
+}
+```
+```solution
+h1 {
+  color: red;
+}
+p {
+  color: blue;
+}
+```
+```check
+h1 :: style:color=rgb(255, 0, 0) :: Make the h1 red: color: red;
+p :: style:color=rgb(0, 0, 255) :: Make the paragraphs blue with a p rule.
+```
+hint: Inside h1 { }, write color: red;
+hint: Add a new rule: p { color: blue; }
+
+>>> code | Classes
+Elements with `class="note"` should get a yellow background (`#fff3b0`). Only those.
+```html
+<p>Normal text.</p>
+<p class="note">Remember this.</p>
+<p>More normal text.</p>
+```
+```starter
+
+```
+```solution
+.note {
+  background-color: #fff3b0;
+}
+```
+```check
+.note :: style:background-color=rgb(255, 243, 176) :: Give .note the background #fff3b0.
+p:not(.note) :: style:background-color=rgba(0, 0, 0, 0) :: Only the note should get the background.
+```
+hint: A class selector starts with a dot: .note { }
+hint: background-color: #fff3b0;
+
+card: How do you select elements with class="card" in CSS? :: .card
+card: What are the two parts of a CSS rule? :: A selector, and declarations (property: value;) between braces.
+
+--- lesson web-box | The box model | 7 | box-model
+
+>>> read | Every element is a box
+Each element is a box with four layers, from the inside out:
+
+- **content**: the text or picture
+- **padding**: space inside the border
+- **border**: a line around it
+- **margin**: space outside, pushing other boxes away
+
+```css
+.card {
+  padding: 16px;
+  border: 2px solid black;
+  margin: 24px;
+  width: 200px;
+}
+```
+
+`border-radius: 8px` rounds the corners.
+
+>>> code | A card
+Style `.card` with `20px` padding, a `1px solid` border in `#cccccc`, and rounded corners of `8px`.
+```html
+<div class="card">
+  <h2>Indent</h2>
+  <p>Learn to code by writing it.</p>
+</div>
+```
+```starter
+.card {
+
+}
+```
+```solution
+.card {
+  padding: 20px;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+}
+```
+```check
+.card :: style:padding-top=20px :: Give the card padding: 20px;
+.card :: style:border-top-width=1px :: Give it a 1px border.
+.card :: style:border-top-style=solid :: The border should be solid.
+.card :: style:border-top-color=rgb(204, 204, 204) :: The border colour should be #cccccc.
+.card :: style:border-top-left-radius=8px :: Round the corners with border-radius: 8px;
+```
+hint: border: 1px solid #cccccc; sets width, style and colour at once.
+
+card: What is the difference between padding and margin? :: Padding is space inside the border; margin is space outside it.
+
+--- lesson web-fonts | Text and fonts | 6 | colors css
+
+>>> read | Typography
+```css
+body {
+  font-family: Georgia, serif;
+  line-height: 1.5;
+}
+h1 {
+  font-size: 32px;
+  font-weight: bold;
+  text-align: center;
+  text-transform: uppercase;
+}
+```
+
+`font-family` lists fonts to try in order. `line-height` sets the space between lines.
+
+>>> code | Readable article
+Make `body` use `font-family: Georgia, serif` and `line-height: 1.6`, and centre the `h1`.
+```html
+<h1>A long read</h1>
+<p>Text that is easier to read with a bit more space between the lines.</p>
+```
+```starter
+body {
+
+}
+```
+```solution
+body {
+  font-family: Georgia, serif;
+  line-height: 1.6;
+}
+h1 {
+  text-align: center;
+}
+```
+```check
+body :: style:font-family=Georgia, serif :: Set font-family: Georgia, serif; on body.
+h1 :: style:text-align=center :: Centre the heading with text-align: center;
+p :: style:line-height=25.6px :: Set line-height: 1.6; on body.
+```
+hint: Both font-family and line-height go in the body rule.
+hint: h1 { text-align: center; }
+
+card: Which property sets the space between lines of text? :: line-height
+
+=== unit layout | Layout
+Put things next to each other and build a whole page.
+
+--- lesson web-flex | Flexbox | 8 | flexbox layout
+
+>>> read | Side by side
+**Flexbox** lines boxes up in a row (or column):
+
+```css
+.row {
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  align-items: center;
+}
+```
+
+`display: flex` turns it on for the children of `.row`. `gap` sets the space between them, `justify-content` spreads them along the row, and `align-items` lines them up across it. `flex-direction: column` stacks them instead.
+
+>>> code | A navigation bar
+Make `nav` a flex row with a `gap` of `24px`, and put the links in the middle with `justify-content: center`.
+```html
+<nav>
+  <a href="#">Home</a>
+  <a href="#">Courses</a>
+  <a href="#">About</a>
+</nav>
+```
+```starter
+nav {
+
+}
+```
+```solution
+nav {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+}
+```
+```check
+nav :: style:display=flex :: Give nav display: flex;
+nav :: style:column-gap=24px :: Add gap: 24px;
+nav :: style:justify-content=center :: Centre the links with justify-content: center;
+```
+hint: Three declarations in the nav rule: display, gap, justify-content.
+
+card: What does display: flex do? :: Lays out an element's children in a row (or column) that you can space and align.
+
+--- lesson web-project | Project: a profile page | 10 | html css layout
+
+>>> code | Profile page
+Build a small profile page in one file. It needs:
+
+- an `h1` with your name
+- a paragraph with the class `bio`
+- a list (`ul`) with at least three hobbies
+- a `<style>` block that makes the `.bio` text grey (`#555555`) and gives `body` a `margin` of `40px`
+```starter
+<style>
+
+</style>
+
+```
+```solution
+<style>
+  body { margin: 40px; }
+  .bio { color: #555555; }
+</style>
+<h1>Ada</h1>
+<p class="bio">I like puzzles and old machines.</p>
+<ul>
+  <li>Chess</li>
+  <li>Music</li>
+  <li>Maths</li>
+</ul>
+```
+```check
+h1 :: exists :: Add an h1 with your name.
+p.bio :: exists :: Add a paragraph with class="bio".
+ul li :: mincount=3 :: Give the list at least three items.
+.bio :: style:color=rgb(85, 85, 85) :: Make .bio grey: color: #555555;
+body :: style:margin-top=40px :: Give body margin: 40px;
+```
+hint: The style block can hold several rules: body { ... } and .bio { ... }.
+hint: Put the content below the style block.
