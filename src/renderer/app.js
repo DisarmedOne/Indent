@@ -1,4 +1,5 @@
 import { proName } from './plan.js';
+import { makeTopbar } from './topbar.js';
 import { h, iconEl, api, toast, setSound, sound, tooltips } from './ui.js';
 import { t, tn, setLang } from './i18n.js';
 import onboarding from './views/onboarding.js';
@@ -58,6 +59,14 @@ const ctx = {
   },
 };
 
+const PAGES = { home: 'Today', courses: 'Courses', review: 'Practice', playground: 'Playground', progress: 'Progress', settings: 'Settings' };
+const updateTopbar = makeTopbar({
+  el: document.getElementById('topbar'),
+  go: (route) => ctx.go(route),
+  title: (route) => (route.name === 'course' ? S.courses.find((c) => c.id === route.id)?.name ?? t('Courses') : t(PAGES[route.name] ?? '')),
+  focus: FOCUS,
+});
+
 function render() {
   // Nothing opens until onboarding is done, and someone has signed in or chosen "Not now".
   if (!S.onboarding.done) S.route = { name: 'onboarding' };
@@ -71,6 +80,7 @@ function render() {
     document.getElementById('shell').classList.toggle('focus', FOCUS.has(S.route.name));
     renderSidebar();
     checkPlan();
+    updateTopbar(S.route);
     cleanup = views[S.route.name](view, S, ctx) || null;
   };
   // A hidden window (minimised, or still opening) cannot animate, so it swaps straight away.
