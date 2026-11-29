@@ -1,6 +1,7 @@
 // Settings: look and sound, the editor, the daily goal, the account, updates and your data.
 import { h, api, toast, ask } from '../ui.js';
 import { t } from '../i18n.js';
+import { planCard } from '../plan.js';
 
 export default function settings(root, S, ctx) {
   const set = async (patch) => {
@@ -18,6 +19,15 @@ export default function settings(root, S, ctx) {
 
   const page = h('div.page');
   root.append(page);
+
+  // Made once each time Settings opens, so changing a setting doesn't ask the server again.
+  const plan = planCard({
+    title: t('Your plan'),
+    load: S.account ? () => api(window.indent.plan()) : null,
+    gives: t('Every lesson in all Indent courses.'),
+    free: t('The first unit of every course is free; Pro lessons are open to everyone while Pro is not for sale.'),
+    upgrade: () => window.indent.openPricing(),
+  });
 
   function draw() {
     const update = h('button.btn.sm.secondary', {
@@ -41,6 +51,7 @@ export default function settings(root, S, ctx) {
           'div.settings-list',
           {},
           row(t('Theme'), null, seg('theme', [['system', t('System')], ['light', t('Light')], ['dark', t('Dark')]])),
+          row(t('Full screen'), t('Fill the whole screen. Press F11 at any time to switch.'), h('button.btn.sm.secondary', { onclick: () => window.indent.toggleFullScreen() }, t('Switch full screen'))),
           row(t('Code size'), t('Text size in the editor and output.'), seg('editorSize', [['s', 'S'], ['m', 'M'], ['l', 'L']])),
           row(t('Wrap long lines'), t('Long lines in the editor continue on the next line.'), toggle('wrap')),
           row(t('Sounds'), t('Quiet tones for right answers and finished lessons.'), toggle('sound')),
@@ -58,7 +69,7 @@ export default function settings(root, S, ctx) {
           S.account
             ? row(t('Signed in'), S.account.email, h('div.row', {}, h('button.btn.sm.secondary', { onclick: async () => { await api(window.indent.signOut()); S.account = null; S.guest = false; ctx.go({ name: 'onboarding', stage: 'account' }); } }, t('Sign out'))))
             : row(t('Not signed in'), t('An account is optional. It is the same free Steelfable account as Margin.'), h('button.btn.sm.secondary', { onclick: () => { S.guest = false; ctx.go({ name: 'onboarding', stage: 'account' }); } }, t('Sign in'))),
-          row(t('Your plan'), t('Free plan. The first unit of every course is free; Pro lessons are open to everyone while Pro is not for sale.'), h('button.btn.sm', { onclick: () => window.indent.openPricing() }, t('Upgrade'))),
+          plan,
           S.account
             ? row(t('Delete account'), t('Deletes your Steelfable account, also for Margin. Your progress on this computer stays.'), h('button.btn.sm.secondary', {
                 onclick: async () => {
