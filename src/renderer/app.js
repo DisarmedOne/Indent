@@ -1,4 +1,5 @@
 import { proName } from './plan.js';
+import { makeAccountSync } from './account-sync.js';
 import { makeTopbar } from './topbar.js';
 import { h, iconEl, api, toast, setSound, sound, tooltips } from './ui.js';
 import { t, tn, setLang } from './i18n.js';
@@ -67,6 +68,29 @@ const updateTopbar = makeTopbar({
   focus: FOCUS,
 });
 
+// The signed-in account, kept in step with the website and the other apps.
+// S.planName is for the sidebar: undefined while unknown (it then says nothing), null on the free plan.
+const accountSync = makeAccountSync({
+  who: () => S.account?.email ?? '',
+  fetch: () => api(window.indent.sync()),
+  onChange(state) {
+    if (state.status === 'ok') {
+      S.account = { email: state.who, name: state.data.name };
+      S.planName = proName(state.data.plans);
+    } else S.planName = state.status === 'none' ? null : undefined;
+    if (S.profile) renderSidebar();
+  },
+  // Signed out elsewhere, suspended or deleted. A lesson in progress is left alone until it ends.
+  onEnded() {
+    S.account = null;
+    S.guest = false;
+    toast(t('You have been signed out. Sign in again.'));
+    if (!FOCUS.has(S.route.name)) ctx.go({ name: 'onboarding', stage: 'account' });
+  },
+});
+ctx.account = accountSync;
+accountSync.watch();
+
 function render() {
   // Nothing opens until onboarding is done, and someone has signed in or chosen "Not now".
   if (!S.onboarding.done) S.route = { name: 'onboarding' };
@@ -79,7 +103,7 @@ function render() {
     view.scrollTop = 0;
     document.getElementById('shell').classList.toggle('focus', FOCUS.has(S.route.name));
     renderSidebar();
-    checkPlan();
+    accountSync.run();
     updateTopbar(S.route);
     cleanup = views[S.route.name](view, S, ctx) || null;
   };
@@ -88,25 +112,6 @@ function render() {
     const tr = document.startViewTransition(swap);
     for (const p of [tr.ready, tr.finished]) p.catch(() => {});
   } else swap();
-}
-
-// Asked again only when the signed-in account changes.
-// For the sidebar: undefined while unknown (it then says nothing), null on the free plan.
-let planFor = null;
-function checkPlan() {
-  const who = S.account?.email ?? '';
-  if (who === planFor) return;
-  planFor = who;
-  S.planName = who ? undefined : null;
-  renderSidebar();
-  if (!who) return;
-  api(window.indent.plan())
-    .then((plans) => {
-      if (planFor !== who) return;
-      S.planName = proName(plans);
-      renderSidebar();
-    })
-    .catch(() => {});
 }
 
 function renderSidebar() {

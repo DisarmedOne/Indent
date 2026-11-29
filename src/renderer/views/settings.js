@@ -28,10 +28,18 @@ export default function settings(root, S, ctx) {
 
   // Made once each time Settings opens, so changing a setting doesn't ask the server again.
   const plan = planCard({
-    load: S.account ? () => api(window.indent.plan()) : null,
+    sync: S.account ? ctx.account : null,
     gives: t('Every lesson in all Indent courses.'),
     free: t('The first unit of every course is free; Pro lessons are open to everyone while Pro is not for sale.'),
     upgrade: () => window.indent.openPricing(),
+  });
+
+  // Who is signed in, with the name set on the website. Kept current while Settings is open.
+  const who = h('p.small.ink');
+  const stopWho = ctx.account.subscribe(() => {
+    if (!S.account) return;
+    const signedIn = t('Signed in as {email}.', { email: S.account.email });
+    who.textContent = S.account.name ? `${S.account.name}. ${signedIn}` : signedIn;
   });
 
   const toAccount = () => {
@@ -69,7 +77,7 @@ export default function settings(root, S, ctx) {
       h(
         'div.stack',
         { style: '--gap: var(--s3)' },
-        h('p.small.ink', {}, S.account ? t('Signed in as {email}.', { email: S.account.email }) : t('Not signed in. An account is optional.')),
+        S.account ? who : h('p.small.ink', {}, t('Not signed in. An account is optional.')),
         S.account
           ? h('div.row', {}, button(t('Sign out'), signOut), h('button.link.quiet', { type: 'button', onclick: deleteAccount }, t('Delete account')))
           : h('div', {}, button(t('Sign in'), toAccount)),
@@ -161,4 +169,8 @@ export default function settings(root, S, ctx) {
   }
 
   draw();
+  return () => {
+    stopWho();
+    plan.stop();
+  };
 }

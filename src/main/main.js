@@ -7,7 +7,7 @@ const { explain } = require('./explain');
 const { IndentError, friendly } = require('./errors');
 const updater = require('./updater');
 const account = require('./account');
-const plan = require('./plan');
+const accountCheck = require('./sync');
 const runner = require('./run/runner');
 const catalog = require('../courses');
 
@@ -388,7 +388,7 @@ function progressView() {
 }
 
 // ---------- account (the shared Steelfable account; optional) ----------
-const publicAccount = () => (S().account ? { email: S().account.email } : null);
+const publicAccount = () => (S().account ? { email: S().account.email, name: S().account.name ?? '' } : null);
 async function saveAccount(r) {
   S().account = { email: r.email, session: safeStorage.encryptString(JSON.stringify(r.session)).toString('base64') };
   await store.save();
@@ -417,7 +417,7 @@ async function accessToken() {
       return fresh.access_token;
     } catch (e) {
       if (e.code === 'OFFLINE' || e.code === 'SERVER' || e.code === 'RATE') throw e;
-      throw expired();
+      throw Object.assign(expired(), { ended: !!e.ended });
     } finally {
       renewing = null;
     }
@@ -425,7 +425,19 @@ async function accessToken() {
   return renewing;
 }
 
-const accountPlan = async () => plan.describe(await account.myPlans(await accessToken()));
+const syncAccount = () =>
+  accountCheck.check({
+    current: () => S().account ?? null,
+    token: accessToken,
+    user: account.me,
+    plans: account.myPlans,
+    save: () => store.save(),
+    forget: async () => {
+      delete S().account;
+      S().guest = false;
+      await store.save();
+    },
+  });
 
 async function accountGoogle() {
   const r = await account.signInWithGoogle((url) => shell.openExternal(url), {
@@ -504,7 +516,7 @@ function registerIpc() {
   handle('account:google', accountGoogle);
   handle('account:google-cancel', () => account.cancelGoogle());
   handle('account:signout', accountSignOut);
-  handle('account:plan', accountPlan);
+  handle('account:sync', syncAccount);
   handle('window:fullscreen', () => {
     toggleFullScreen();
   });
