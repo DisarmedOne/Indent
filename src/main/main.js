@@ -388,7 +388,7 @@ function progressView() {
   return { profile: profileView(), ranks: L.RANKS, courses: byCourse, cards: S().cards.length };
 }
 
-// ---------- account (the shared Steelfable account; optional) ----------
+// ---------- account (the shared Steelfable account) ----------
 const publicAccount = () => (S().account ? { email: S().account.email, name: S().account.name ?? '' } : null);
 async function saveAccount(r) {
   delete S().pro;
@@ -437,7 +437,6 @@ const checkAccount = () =>
     forget: async () => {
       delete S().pro;
       delete S().account;
-      S().guest = false;
       await store.save();
     },
   });
@@ -466,7 +465,6 @@ async function accountDelete() {
     await store.save();
   });
   delete S().account;
-  S().guest = false;
   await store.save();
   return null;
 }
@@ -494,7 +492,6 @@ async function accountSignOut() {
   const saved = S().account;
   delete S().pro;
   delete S().account;
-  S().guest = false;
   await store.save();
   try {
     await account.signOut(readSession(saved));
@@ -526,14 +523,8 @@ function registerIpc() {
     course: S().course,
     version: app.getVersion(),
     account: publicAccount(),
-    guest: S().guest,
     toolchains: await runner.available(),
   }));
-  handle('account:skip', async () => {
-    S().guest = true;
-    await store.save();
-    return true;
-  });
   handle('account:send', account.sendCode);
   handle('account:verify', async (email, code) => saveAccount(await account.verifyCode(email, code)));
   handle('account:google', accountGoogle);
@@ -651,7 +642,7 @@ function registerIpc() {
     return publicSettings();
   });
   handle('data:reset-progress', async () => {
-    const keep = { settings: S().settings, account: S().account, guest: S().guest };
+    const keep = { settings: S().settings, account: S().account };
     store.state = { ...store.fresh(), ...keep };
     await store.save();
     return true;

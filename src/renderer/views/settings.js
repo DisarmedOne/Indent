@@ -43,7 +43,6 @@ export default function settings(root, S, ctx) {
   });
 
   const toAccount = () => {
-    S.guest = false;
     ctx.go({ name: 'onboarding', stage: 'account' });
   };
 
@@ -77,7 +76,7 @@ export default function settings(root, S, ctx) {
       h(
         'div.stack',
         { style: '--gap: var(--s3)' },
-        S.account ? who : h('p.small.ink', {}, t('Not signed in. An account is optional.')),
+        S.account ? who : h('p.small.ink', {}, t('Not signed in.')),
         S.account
           ? h('div.row', {}, button(t('Sign out'), signOut), h('button.link.quiet', { type: 'button', onclick: deleteAccount }, t('Delete account')))
           : h('div', {}, button(t('Sign in'), toAccount)),

@@ -4,7 +4,6 @@ const call = (channel, ...args) => ipcRenderer.invoke(channel, ...args);
 
 contextBridge.exposeInMainWorld('indent', {
   boot: () => call('boot'),
-  skipSignIn: () => call('account:skip'),
   sendCode: (email) => call('account:send', email),
   verifyCode: (email, code) => call('account:verify', email, code),
   signInWithGoogle: () => call('account:google'),

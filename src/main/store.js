@@ -31,7 +31,6 @@ const fresh = () => ({
   cards: [],
   drafts: {}, // "lessonId:step" -> code
   playground: {}, // courseId -> { files: [{ name, code }], current, stdin }
-  guest: false,
 });
 
 const store = {

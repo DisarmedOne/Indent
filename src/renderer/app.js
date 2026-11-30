@@ -109,7 +109,6 @@ const accountSync = makeAccountSync({
   // Signed out elsewhere, suspended or deleted. A lesson in progress is left alone until it ends.
   onEnded() {
     S.account = null;
-    S.guest = false;
     toast(t('You have been signed out. Sign in again.'));
     if (!FOCUS.has(S.route.name)) ctx.go({ name: 'onboarding', stage: 'account' });
   },
@@ -118,9 +117,9 @@ ctx.account = accountSync;
 accountSync.watch();
 
 function render() {
-  // Nothing opens until onboarding is done, and someone has signed in or chosen "Not now".
+  // Nothing opens until onboarding is done, and someone has signed in.
   if (!S.onboarding.done) S.route = { name: 'onboarding' };
-  else if (!S.account && !S.guest) S.route = { name: 'onboarding', stage: 'account' };
+  else if (!S.account) S.route = { name: 'onboarding', stage: 'account' };
   const swap = () => {
     cleanup?.();
     cleanup = null;
