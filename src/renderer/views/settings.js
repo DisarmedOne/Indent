@@ -30,7 +30,7 @@ export default function settings(root, S, ctx) {
   const plan = planCard({
     sync: S.account ? ctx.account : null,
     gives: t('Every lesson in all Indent courses.'),
-    free: t('The first unit of every course is free; Pro lessons are open to everyone while Pro is not for sale.'),
+    free: t('The first unit of every course is free. The other lessons are part of Pro, and stay open to everyone until Pro goes on sale.'),
     upgrade: () => window.indent.openPricing(),
   });
 

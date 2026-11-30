@@ -1,5 +1,6 @@
 import { proName } from './plan.js';
 import { makeAccountSync } from './account-sync.js';
+import { proWall } from './pro-wall.js';
 import { askName } from './name-step.js';
 import { makeTopbar } from './topbar.js';
 import { h, iconEl, api, toast, setSound, sound, tooltips } from './ui.js';
@@ -20,10 +21,21 @@ const FOCUS = new Set(['onboarding', 'lesson']);
 const S = { settings: null, profile: null, courses: [], route: { name: 'home' } };
 let cleanup = null;
 
+// Screens that may be part of Pro.
+const PRO_SCREENS = ['lesson', 'playground'];
+
 const ctx = {
   go(route) {
-    S.route = route;
-    render();
+    const show = () => {
+      S.route = route;
+      render();
+    };
+    if (!PRO_SCREENS.includes(route.name)) return show();
+    // if the check itself fails, the screen opens; the main process still guards what matters
+    window.indent
+      .proCheck(route)
+      .then((r) => (r.ok && r.data ? proWall(() => window.indent.openPricing()) : show()))
+      .catch(show);
   },
   enter() {
     ctx.go({ name: 'home' });

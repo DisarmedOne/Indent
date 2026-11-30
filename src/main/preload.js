@@ -63,6 +63,7 @@ contextBridge.exposeInMainWorld('indent', {
   },
   openData: () => call('open:data'),
   openPricing: () => call('open:pricing'),
+  proCheck: (route) => call('pro:check', route),
   openWebsite: () => call('open:website'),
   openSupport: () => call('open:support'),
   openTerms: () => call('open:terms'),

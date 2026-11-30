@@ -8,6 +8,7 @@ const { IndentError, friendly } = require('./errors');
 const updater = require('./updater');
 const account = require('./account');
 const accountCheck = require('./sync');
+const paywall = require('./paywall');
 const runner = require('./run/runner');
 const catalog = require('../courses');
 
@@ -390,6 +391,7 @@ function progressView() {
 // ---------- account (the shared Steelfable account; optional) ----------
 const publicAccount = () => (S().account ? { email: S().account.email, name: S().account.name ?? '' } : null);
 async function saveAccount(r) {
+  delete S().pro;
   S().account = { email: r.email, session: safeStorage.encryptString(JSON.stringify(r.session)).toString('base64') };
   await store.save();
   return publicAccount();
@@ -425,7 +427,7 @@ async function accessToken() {
   return renewing;
 }
 
-const syncAccount = () =>
+const checkAccount = () =>
   accountCheck.check({
     current: () => S().account ?? null,
     token: accessToken,
@@ -433,6 +435,7 @@ const syncAccount = () =>
     plans: account.myPlans,
     save: () => store.save(),
     forget: async () => {
+      delete S().pro;
       delete S().account;
       S().guest = false;
       await store.save();
@@ -468,8 +471,28 @@ async function accountDelete() {
   return null;
 }
 
+// Plans are saved on every look, so Pro works offline until it ends.
+async function syncAccount() {
+  const result = await checkAccount();
+  if (result.state === 'ok') {
+    S().pro = result.plans;
+    await store.save();
+  }
+  return result;
+}
+
+// Asks the server once more before saying no, so a plan bought a minute ago opens straight away.
+async function proLocked() {
+  if (!paywall.locked(S(), 'indent')) return false;
+  if (S().account) await syncAccount().catch(() => {});
+  return paywall.locked(S(), 'indent');
+}
+// A lesson after the first unit that has not been finished. Finished lessons stay open.
+const lockedLesson = async (view) => view.pro && !view.done && (await proLocked());
+
 async function accountSignOut() {
   const saved = S().account;
+  delete S().pro;
   delete S().account;
   S().guest = false;
   await store.save();
@@ -565,10 +588,12 @@ function registerIpc() {
     await store.save();
     return courseSummary(catalog.byId[id]);
   });
-  handle('lesson:get', (id) => {
+  handle('lesson:get', async (id) => {
     const { course } = findLesson(id);
     if (!unlocked(course, id)) throw new IndentError('LOCKED', 'Finish the lesson before this one first.');
-    return lessonView(id);
+    const view = lessonView(id);
+    if (await lockedLesson(view)) throw new IndentError('PRO', 'This lesson is part of Indent Pro.');
+    return view;
   });
   handle('step:done', stepDone);
   handle('lesson:done', lessonDone);
@@ -605,7 +630,10 @@ function registerIpc() {
   handle('progress:get', progressView);
   handle('profile:get', profileView);
 
-  handle('playground:get', (id) => S().playground[id] ?? null);
+  handle('playground:get', async (id) => {
+    if (await proLocked()) throw new IndentError('PRO', 'The Playground is part of Indent Pro.');
+    return S().playground[id] ?? null;
+  });
   handle('playground:save', async (id, data) => {
     if (!catalog.byId[id]) return false;
     const files = (data?.files ?? []).slice(0, 20).map((f) => ({ name: String(f.name).slice(0, 60), code: String(f.code ?? '').slice(0, 100_000) }));
@@ -635,6 +663,15 @@ function registerIpc() {
   handle('update:pending', () => updater.pending());
   handle('update:install', () => updater.install());
   handle('open:data', () => shell.openPath(store.root()));
+  handle('pro:check', async (route) => {
+    if (route.name === 'playground') return proLocked();
+    if (route?.name !== 'lesson') return false;
+    try {
+      return await lockedLesson(lessonView(route.id));
+    } catch {
+      return false; // the lesson screen itself says what is wrong
+    }
+  });
   handle('open:pricing', () => shell.openExternal('https://steelfable.com/pricing/'));
   handle('open:website', () => shell.openExternal('https://steelfable.com/indent/'));
   handle('open:support', () => shell.openExternal('https://steelfable.com/contact/'));
@@ -655,6 +692,9 @@ else {
     await store.load();
     startRunners();
     registerIpc();
+    const askSale = () => paywall.refresh(S(), () => store.save());
+    askSale();
+    setInterval(askSale, 3 * 3600e3).unref();
     nativeTheme.on('updated', paintTitleBar);
     createWindow();
     updater.start();

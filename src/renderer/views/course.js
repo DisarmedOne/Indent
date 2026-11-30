@@ -47,7 +47,7 @@ export default function course(root, S, ctx) {
             {},
             h('span.num', {}, String(ui + 1).padStart(2, '0')),
             h('div.stack', { style: '--gap: 2px' }, h('h2.h3', {}, u.title), h('p.small', {}, u.summary)),
-            u.pro ? h('span.pill.pro', { title: t('Pro is not for sale yet, so these lessons are open to everyone for now.') }, 'Pro') : h('span.pill', {}, t('Free')),
+            u.pro ? h('span.pill.pro', { title: t('Part of Pro. Open to everyone until Pro goes on sale.') }, 'Pro') : h('span.pill', {}, t('Free')),
           ),
           h(
             'ol.route',
