@@ -371,10 +371,6 @@ code { font: 500 0.9em var(--mono); background: var(--sunken); color: var(--ink)
 .splash { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s5); align-items: center; }
 .splash .h1 { font-size: 64px; }
 .splash .h1 em { color: var(--accent); font-style: italic; font-weight: 400; }
-.agecheck { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--rule-strong); background: var(--surface); cursor: pointer; color: var(--ink); font-weight: 500; }
-.agecheck input { width: 18px; height: 18px; accent-color: var(--accent); margin: 0; }
-.agecheck.missing { border-color: var(--bad); background: var(--bad-soft); }
-.agecheck.shake { animation: shake 360ms ease; }
 .quiz-code { border: 1px solid var(--rule-strong); }
 .reco { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--s3); }
 .reco .top { padding: var(--s4); background: var(--surface); border: 1px solid var(--rule); border-top: 4px solid var(--lang); display: grid; gap: 10px; align-content: start; }

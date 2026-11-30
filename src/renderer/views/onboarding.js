@@ -38,7 +38,7 @@ const FIRST = {
 };
 
 // Kept outside the view, so a redraw (or a trip to the browser for Google) keeps the answers.
-const ob = { stage: 'intro', goals: new Set(), experience: null, course: null, ranked: null, minutes: 15, adult: false, codeSentTo: null, google: null, quiz: null, placed: null, wrote: false };
+const ob = { stage: 'intro', goals: new Set(), experience: null, course: null, ranked: null, minutes: 15, codeSentTo: null, google: null, quiz: null, placed: null, wrote: false };
 
 export default function onboarding(root, S, ctx) {
   // From a course page: only the quick check for that course.
@@ -132,24 +132,6 @@ export default function onboarding(root, S, ctx) {
   // ---------- account and age ----------
   function account() {
     const holder = h('div');
-    const ageBox = h('input', { type: 'checkbox', onchange: (e) => { ob.adult = e.target.checked; if (ob.adult) calm(); lock(); } });
-    ageBox.checked = ob.adult;
-    const ageRow = h('label.agecheck', {}, ageBox, h('span', {}, t('I am 18 or older.')));
-    const ageNote = h('p.error-text', { role: 'alert' });
-    const calm = () => {
-      ageRow.classList.remove('missing', 'shake');
-      ageNote.textContent = '';
-    };
-    const nudge = () => {
-      ageRow.classList.remove('shake');
-      void ageRow.offsetWidth;
-      ageRow.classList.add('missing', 'shake');
-      ageNote.textContent = t('Tick this box to continue.');
-      ageBox.focus();
-    };
-    const lock = () => {
-      for (const b of holder.querySelectorAll('[data-adult]')) b.setAttribute('aria-disabled', String(!ob.adult));
-    };
     const next = () => (S.onboarding.done ? ctx.enter() : go('goals'));
 
     const form = () => {
@@ -164,7 +146,7 @@ export default function onboarding(root, S, ctx) {
       const input = h('input.input', asking ? { type: 'email', autocomplete: 'email', placeholder: 'name@example.com', 'aria-label': t('Email address') } : { type: 'text', inputmode: 'numeric', autocomplete: 'one-time-code', maxlength: '12', 'aria-label': t('Sign-in code') });
       const err = h('p.error-text', { role: 'alert' });
       const idle = asking ? t('Email me a code') : t('Sign in');
-      const btn = h('button.btn.sm', { type: 'submit', 'data-adult': '' }, idle);
+      const btn = h('button.btn.sm', { type: 'submit' }, idle);
       const runIt = async (busy, work) => {
         btn.disabled = true;
         btn.textContent = busy;
@@ -178,7 +160,6 @@ export default function onboarding(root, S, ctx) {
         }
       };
       const google = async () => {
-        if (!ob.adult) return nudge();
         ob.google = 'browser';
         form();
         window.indent.onGoogleReturn(() => {
@@ -201,19 +182,17 @@ export default function onboarding(root, S, ctx) {
             style: '--gap: var(--s2); max-width: 400px',
             onsubmit: (e) => {
               e.preventDefault();
-              if (!ob.adult) return nudge();
               if (asking) runIt(t('Sending…'), async () => { ob.codeSentTo = await api(window.indent.sendCode(input.value)); form(); holder.querySelector('input')?.focus(); });
               else runIt(t('Checking…'), async () => { S.account = await api(window.indent.verifyCode(ob.codeSentTo, input.value)); ob.codeSentTo = null; form(); });
             },
           },
-          asking ? h('div', {}, h('button.btn.secondary', { type: 'button', onclick: google, 'data-adult': '' }, t('Continue with Google'))) : null,
+          asking ? h('div', {}, h('button.btn.secondary', { type: 'button', onclick: google }, t('Continue with Google'))) : null,
           asking ? h('p.small', {}, t('Or use your email')) : h('p.small', { style: 'color: var(--ink)' }, t('Enter the code we sent to {email}.', { email: ob.codeSentTo })),
           input,
           err,
           h('div.row', {}, btn, asking ? null : h('button.link.quiet', { type: 'button', onclick: () => { ob.codeSentTo = null; form(); } }, t('Use a different email'))),
         ),
       );
-      lock();
     };
     form();
     return h(
@@ -222,9 +201,7 @@ export default function onboarding(root, S, ctx) {
       h('p.label', {}, t('Before you start')),
       h('h1.h1', {}, t('Your Steelfable account')),
       h('p.lede', {}, t('Indent needs a free Steelfable account, the same one as Margin and Fluent. Your lessons and progress stay on this computer.')),
-      ageRow,
-      ageNote,
-      h('p.hint', {}, `${t('By continuing, you agree to the terms.')} `, h('button.link.quiet', { type: 'button', onclick: () => window.indent.openTerms() }, t('Terms')), ' · ', h('button.link.quiet', { type: 'button', onclick: () => window.indent.openPrivacy() }, t('Privacy policy'))),
+      h('p.small', { style: 'color: var(--ink)' }, `${t('By continuing, you confirm you are 18 or older and agree to the terms.')} `, h('button.link.quiet', { type: 'button', onclick: () => window.indent.openTerms() }, t('Terms')), ' · ', h('button.link.quiet', { type: 'button', onclick: () => window.indent.openPrivacy() }, t('Privacy policy'))),
       holder,
     );
   }
