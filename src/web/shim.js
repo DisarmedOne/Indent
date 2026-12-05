@@ -388,6 +388,17 @@ async function proLocked() {
 }
 const lockedLesson = async (view) => view.pro && !view.done && (await proLocked());
 
+// A link from the home page can open a course: /app/indent/?course=python
+{
+  const want = new URLSearchParams(location.search).get('course');
+  if (want && catalog.byId[want] && S().onboarding.done) {
+    S().course = want;
+    S().started[want] ??= Date.now();
+    save().catch(() => {});
+  }
+  if (want) history.replaceState(null, '', location.pathname);
+}
+
 const handlers = {
   boot: () => ({ settings: { ...S().settings }, onboarding: S().onboarding, profile: profileView(), courses: catalog.courses.map(courseSummary), course: S().course, version: 'web', account: publicAccount(), toolchains: { python: true, javascript: true, csharp: false, cpp: false } }),
   sendCode: acct.handlers.sendCode,
