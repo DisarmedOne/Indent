@@ -14,7 +14,7 @@ cpSync(R + 'styles.css', OUT + 'styles.css');
 writeFileSync(OUT + 'preview.html', '<!doctype html>\n<html lang="en">\n  <head>\n    <meta charset="utf-8" />\n    <script src="preview.js"></script>\n  </head>\n  <body></body>\n</html>\n');
 cpSync(R + 'views', OUT + 'views', { recursive: true });
 cpSync(R + 'vendor', OUT + 'vendor', { recursive: true });
-for (const f of ['auth.js', 'session.js', 'apps.js', 'apps.css']) cpSync(SHARED + f, OUT + f);
+for (const f of ['auth.js', 'session.js', 'apps.js', 'apps.css', 'appsync.js', 'shared.js', 'syncrow.js']) cpSync(SHARED + f, OUT + f);
 for (const f of ['shim.js', 'web.css', 'python-worker.js', 'js-worker.js', 'inspect.js']) cpSync('src/web/' + f, OUT + f);
 // Python itself (Pyodide), served from this site so no other host is needed.
 mkdirSync(OUT + 'pyodide', { recursive: true });
@@ -39,6 +39,11 @@ writeFileSync(
   OUT + 'views/settings.js',
   patch(settings, [
     ['Progress, drafts and playground files are stored on this computer only.', 'Progress, drafts and playground files are saved in this browser.'],
+    ["import { h", "import { syncControl } from '../syncrow.js';\nimport { h"],
+    [
+      "row(t('Your data'),",
+      "row(t('Sync across devices'), t('Keep your progress, drafts and playground files on your account so they follow you to other browsers. Off until you turn it on, on each device.'), syncControl(h, t, window.indent)),\n    row(t('Your data'),",
+    ],
     ["button(t('Open data folder'), () => window.indent.openData())", "h('span')"],
     [/row\(t\('Compilers'\),.*\),\n/.exec(settings)[0], ''],
   ]),
