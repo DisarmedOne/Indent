@@ -448,7 +448,7 @@ const handlers = {
     const { course } = findLesson(id);
     if (!unlocked(course, id)) throw new IndentError('LOCKED', 'Finish the lesson before this one first.');
     const view = lessonView(id);
-    if (await lockedLesson(view)) throw new IndentError('PRO', 'This lesson is part of Indent Pro.');
+    if (await lockedLesson(view)) throw new IndentError('PRO', 'This lesson is part of Steelfable Pro.');
     return view;
   },
   stepDone,
@@ -489,7 +489,7 @@ const handlers = {
   profile: profileView,
 
   playground: async (id) => {
-    if (await proLocked()) throw new IndentError('PRO', 'The Playground is part of Indent Pro.');
+    if (await proLocked()) throw new IndentError('PRO', 'The Playground is part of Steelfable Pro.');
     return S().playground[id] ?? null;
   },
   savePlayground: async (id, data) => {

@@ -10,8 +10,8 @@ export function proWall(openPricing) {
     h(
       'form',
       { method: 'dialog' },
-      h('h2.h2', { id: 'pro-title' }, t('Part of Indent Pro')),
-      h('p.small', {}, t('Lessons after the first unit and the Playground come with Indent Pro. Finished lessons stay open, and review stays free.')),
+      h('h2.h2', { id: 'pro-title' }, t('Part of Steelfable Pro')),
+      h('p.small', {}, t('Lessons after the first unit and the Playground come with Steelfable Pro. Finished lessons stay open, and review stays free.')),
       h('div.row', {}, h('button.btn', { type: 'button', onclick: () => (openPricing(), dialog.close()) }, t('See plans')), h('button.link.quiet', { type: 'submit' }, t('Not now'))),
     ),
   );
